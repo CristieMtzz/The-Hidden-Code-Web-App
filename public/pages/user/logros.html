@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logros | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.6">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tier-common: #9ca3af;
+            --tier-uncommon: #3b82f6;
+            --tier-uncommon-2: #60a5fa;
+            --tier-epic: #a855f7;
+            --tier-epic-2: #d8b4fe;
+            --tier-legendary: #fdb931;
+            --bg-dark: #050505;
+            --card-bg: #111111;
+            --border-color: #222;
+        }
+
+        /* Reset & Base */
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Estructura de página */
+        .page-wrapper {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(253, 185, 49, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(253, 185, 49, 0.05) 0%, transparent 40%);
+        }
+        
+        .container-fluid {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navegación de retorno */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+        .back-btn:hover {
+            color: #fdb931;
+            transform: translateX(-5px);
+            opacity: 1;
+        }
+        .back-btn svg { width: 16px; height: 16px; }
+
+        /* Header Section (Matching Espacio) */
+        .page-header {
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 40px;
+        }
+        .header-content h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 56px;
+            letter-spacing: 4px;
+            color: #fff;
+            margin: 0 0 16px 0;
+            text-transform: uppercase;
+            line-height: 0.9;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+        .header-content p {
+            color: #a0a0a0;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 600px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Level Panel Redesign (From Espacio) */
+        #levelPanel { 
+            width: 400px;
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            visibility: hidden; /* Hidden until hydrated */
+        }
+        #levelPanel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #fdb931, transparent);
+            opacity: 0.5;
+        }
+        .level-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        #levelPanel .badge { 
+            width: 54px; height: 54px; 
+            border-radius: 12px; 
+            background: linear-gradient(135deg, #fdb931, #b38000); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-direction: column;
+            box-shadow: 0 8px 16px rgba(253, 185, 49, 0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        #levelPanel .badge .lv { font-size: 10px; font-weight: 800; color: #1a1a1a; letter-spacing: 1px; }
+        #levelPanel .badge .num { font-size: 24px; font-weight: 900; color: #1a1a1a; line-height: 1; font-family: 'Anton', sans-serif; }
+        
+        .level-info { flex: 1; }
+        .level-title { font-family: 'Anton', sans-serif; font-size: 20px; color: #fff; margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .level-subtitle { font-size: 12px; color: #888; display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 500; }
+        
+        .xp-track { 
+            height: 8px; 
+            background: rgba(255,255,255,0.05); 
+            border-radius: 4px; 
+            overflow: hidden; 
+            position: relative;
+        }
+        .xp-fill { 
+            height: 100%; 
+            background: #fdb931; 
+            width: 0%; 
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(253, 185, 49, 0.5);
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .last-achievement {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(253, 185, 49, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(253, 185, 49, 0.1);
+        }
+        .ach-icon { color: #fdb931; display: flex; }
+        .ach-text { font-size: 13px; color: #ddd; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Títulos de Sección */
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 60px 0 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #fdb931;
+        }
+
+        /* Grid de Logros */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            padding-bottom: 24px;
+        }
+
+        /* Tarjeta de Logro */
+        .achievement-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            min-height: 200px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(253, 185, 49, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            background: rgba(25, 25, 25, 0.6);
+        }
+
+        /* Icono de la tarjeta */
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.03);
+            color: #555;
+            font-size: 24px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Estilos por estado */
+        .achievement-card.unlocked {
+            border-color: rgba(34, 197, 94, 0.2);
+            background: linear-gradient(180deg, rgba(34,197,94,0.05) 0%, rgba(13,31,18,0.4) 100%);
+        }
+        .achievement-card.unlocked .icon-wrap {
+            background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05));
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.3);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+        }
+        .achievement-card.unlocked:hover {
+            border-color: rgba(34, 197, 94, 0.5);
+            box-shadow: 0 12px 30px rgba(34, 197, 94, 0.15);
+        }
+
+        .achievement-card.locked {
+            opacity: 1;
+        }
+        .achievement-card.locked .icon-wrap {
+            background: rgba(0,0,0,0.2);
+            color: #333;
+        }
+
+        /* Tiers específicos */
+        .achievement-card.tier-legendary.unlocked .icon-wrap {
+            background: linear-gradient(135deg, rgba(253,185,49,0.2), rgba(253,185,49,0.05));
+            color: var(--tier-legendary);
+            border-color: rgba(253, 185, 49, 0.5);
+            box-shadow: 0 8px 20px rgba(253, 185, 49, 0.25);
+        }
+        .achievement-card.tier-legendary.unlocked {
+            border-color: rgba(253, 185, 49, 0.3);
+            background: linear-gradient(180deg, rgba(253,185,49,0.08) 0%, rgba(26,22,10,0.4) 100%);
+        }
+        
+        .achievement-card.tier-epic.unlocked .icon-wrap {
+            background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(168,85,247,0.05));
+            color: var(--tier-epic);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Texto */
+        .achievement-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 6px;
+            line-height: 1.1;
+        }
+        .achievement-desc {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Badge de estado */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.05);
+            color: #666;
+            margin-top: 4px;
+        }
+        .badge-unlocked {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        .badge-locked {
+            background: rgba(255,255,255,0.03);
+            color: #444;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Barra de Progreso */
+        .progress {
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+        .progress > span {
+            display: block;
+            height: 100%;
+            background: var(--tier-legendary);
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(253, 185, 49, 0.4);
+        }
+        .achievement-card.unlocked .progress > span { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.4); }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #666;
+            margin-top: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Lock icon & Pill */
+        .lock-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            color: #333;
+            opacity: 0.3;
+        }
+        .lock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.03);
+            padding: 4px 10px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .lock-pill svg { width: 12px; height: 12px; opacity: 0.7; }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            border-top: 1px solid #222;
+            padding: 40px 0;
+            text-align: center;
+            color: #666;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            background: #000;
+        }
+        .footer p { margin: 6px 0; color: #666; }
+        .legal-links { margin-top: 12px; }
+        .legal-links a { color: #666; transition: color 0.3s; text-decoration: none; font-weight: 500; }
+        .legal-links a:hover { color: #fff; }
+        .legal-links span { color: #333; margin: 0 8px; }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 900px) {
+            .page-header { grid-template-columns: 1fr; gap: 30px; }
+            #levelPanel { width: 100%; max-width: 100%; }
+        }
+        @media (max-width: 640px) {
+            .page-wrapper { padding-top: 100px; }
+            .header-content h1 { font-size: 42px; }
+            .achievements-grid { grid-template-columns: 1fr; gap: 20px; }
+            .achievement-card { padding: 20px; min-height: auto; }
+            
+            #levelPanel { padding: 20px; }
+        }
+    </style>
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="espacio.html">Tu Espacio</a>
+            <a href="perfil.html">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+    <div class="container-fluid">
+        
+        <a href="espacio.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            VOLVER A TU ESPACIO
+        </a>
+        
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Logros</h1>
+                <p>Tu progreso se construye paso a paso</p>
+            </div>
+            <div id="levelPanel">
+                <div class="level-top">
+                    <div class="badge"><span class="lv">LV</span><span id="levelNumber" class="num">1</span></div>
+                    <div class="level-info">
+                        <div class="level-title" id="levelTitle">Nivel 1</div>
+                        <div class="level-subtitle">
+                            <span>XP ACTUAL</span>
+                            <span id="xpLabelNew">0 / 100 XP</span>
+                        </div>
+                        <div class="xp-track">
+                            <div class="xp-fill" id="levelXPFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="last-achievement" id="lastAchievWrap">
+                    <div class="ach-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    </div>
+                    <div class="ach-text" id="lastAchievNew">Primer logro en camino…</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="achievContent" style="display:none">
+        <h2 class="section-title">Meta-Logros</h2>
+        <div class="achievements-grid">
+            <article class="achievement-card locked tier-common" data-achievement-id="meta_3_logros" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision" role="img" aria-label="Bloqueado"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Primeros Pasos</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Desbloquea 3 logros.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-uncommon" data-achievement-id="meta_10_logros" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision" role="img" aria-label="Bloqueado"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Coleccionista</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Desbloquea 10 logros.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-epic" data-achievement-id="meta_all_exploration" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Explorador Total</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completa todos los logros de Exploración.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+        </div>
+        
+        <!-- Progreso -->
+        <h2 class="section-title">Progreso</h2>
+        <div class="achievements-grid">
+            
+            
+            <article class="achievement-card locked tier-common" data-achievement-id="prog_primer_entrenamiento" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="8 5 19 12 8 19"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Primer entrenamiento</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completa tu primera rutina.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-common" data-achievement-id="prog_constancia_inicial" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Constancia inicial</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completa 3 rutinas.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-uncommon" data-achievement-id="prog_ritmo_constante" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 8 10 12 14 16 10 20 14"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Ritmo constante</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completa 7 rutinas.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card unlocked tier-uncommon" data-achievement-id="prog_10_sesiones" data-state="unlocked" data-progress="100">
+                <div class="card-header">
+                    <div class="icon-wrap green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17c3 0 5-2 5-5V4H7v8c0 3 2 5 5 5z"/><path d="M7 4H4v2a5 5 0 0 0 5 5"/><path d="M17 4h3v2a5 5 0 0 1-5 5"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Primeras 10 Sesiones</div>
+                        <div class="badge badge-unlocked">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Desbloqueado
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completaste tus primeras 10 sesiones de entrenamiento.</div>
+                <div class="progress"><span style="width:100%"></span></div>
+                <div class="progress-label">Progreso 100%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-epic" data-achievement-id="prog_30_sesiones" data-state="locked" data-progress="33">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">30 Sesiones</div>
+                        <div class="badge badge-locked">
+                            Bloqueado
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Sigue entrenando para desbloquear este logro.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:33%"></span></div>
+                <div class="progress-label">Progreso 33%</div>
+            </article>
+            
+            <article class="achievement-card locked rare tier-legendary" data-achievement-id="prog_imparable" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l7-7 4 4 7-7"/><path d="M13 7l8 8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Imparable</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Completa 30 rutinas.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+        </div>
+        
+        <!-- Disciplina -->
+        <h2 class="section-title">Disciplina</h2>
+        <div class="achievements-grid">
+            
+            
+            <article class="achievement-card locked tier-common" data-achievement-id="disc_sin_excusas" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Sin excusas</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Entrena 3 días seguidos.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card unlocked tier-uncommon" data-achievement-id="disc_semana_completa" data-state="unlocked" data-progress="100">
+                <div class="card-header">
+                    <div class="icon-wrap green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Semana Completa</div>
+                        <div class="badge badge-unlocked">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Desbloqueado
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Entrenaste todos los días planificados de la semana.</div>
+                <div class="progress"><span style="width:100%"></span></div>
+                <div class="progress-label">Progreso 100%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-epic" data-achievement-id="disc_habito_creado" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9l2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Hábito creado</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Entrena 7 días consecutivos.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-legendary" data-achievement-id="disc_acero" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 4-4 4-4-4 4-4"/><path d="M2 12l4 4-4 4"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Disciplina de acero</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">14 días seguidos sin fallar.</div>
+                <div class="lock-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2" ry="2"></rect><path d="M12 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-legendary" data-achievement-id="disc_mes_constante" data-state="locked" data-progress="60">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Mes Constante</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Sigue entrenando para desbloquear este logro.</div>
+                <div class="lock-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2" ry="2"></rect><path d="M12 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:60%"></span></div>
+                <div class="progress-label">Progreso 60%</div>
+            </article>
+        </div>
+        
+        <!-- Exploración -->
+        <h2 class="section-title">Exploración</h2>
+        <div class="achievements-grid">
+            
+            
+            <article class="achievement-card locked tier-common" data-achievement-id="expl_primer_paso" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Primer paso</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Visualiza una técnica de ejercicio.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue explorando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-uncommon" data-achievement-id="expl_aprendiz_curioso" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18M3 10h18M3 16h18"/><circle cx="7" cy="4" r="1"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Aprendiz curioso</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Visualiza 5 técnicas distintas.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue explorando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-epic" data-achievement-id="expl_conocimiento_poder" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l6 3-6 3-6-3 6-3"/><path d="M12 8l6 3-6 3-6-3 6-3"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Conocimiento es poder</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Visualiza 10 técnicas.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue explorando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card unlocked tier-uncommon" data-achievement-id="expl_probar_rutina_nueva" data-state="unlocked" data-progress="100">
+                <div class="card-header">
+                    <div class="icon-wrap green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16 8 11 13 8 16 13 11 16 8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Nueva Rutina</div>
+                        <div class="badge badge-unlocked">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Desbloqueado
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Probaste una rutina que no habías realizado antes.</div>
+                <div class="progress"><span style="width:100%"></span></div>
+                <div class="progress-label">Progreso 100%</div>
+            </article>
+            
+            <article class="achievement-card locked tier-uncommon" data-achievement-id="expl_variedad_semanal" data-state="locked" data-progress="45">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Variedad Semanal</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Sigue entrenando para desbloquear este logro.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue entrenando para desbloquear
+                </div>
+                <div class="progress"><span style="width:45%"></span></div>
+                <div class="progress-label">Progreso 45%</div>
+            </article>
+            
+            <article class="achievement-card locked rare tier-legendary" data-achievement-id="expl_maestro_tecnico" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">Maestro técnico</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Visualiza todas las técnicas disponibles.</div>
+                <div class="lock-pill">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                    Sigue explorando para desbloquear
+                </div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+        </div>
+        
+        <!-- Logros especiales (Ocultos) -->
+        <h2 class="section-title">Logros especiales</h2>
+        <div class="achievements-grid">
+            <article class="achievement-card locked hidden-card tier-uncommon" data-achievement-id="special_hidden_1" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <!-- Ícono ? -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Descúbrelo entrenando con constancia.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked hidden-card tier-epic" data-achievement-id="special_hidden_2" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <!-- Ícono ? -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Descúbrelo entrenando con constancia.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked hidden-card tier-uncommon" data-achievement-id="special_madrugador" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Se revelará al desbloquear.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked hidden-card tier-uncommon" data-achievement-id="special_nocturno" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Se revelará al desbloquear.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked hidden-card tier-epic" data-achievement-id="special_perfeccionista" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Se revelará al desbloquear.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+            
+            <article class="achievement-card locked hidden-card rare tier-legendary" data-achievement-id="special_constancia_absoluta" data-state="locked" data-progress="0">
+                <svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="geometricPrecision"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M8 10V8a4 4 0 0 1 8 0v2"></path><path d="M12 13V17"></path><circle cx="12" cy="13" r="1"></circle></svg>
+                <div class="card-header">
+                    <div class="icon-wrap">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 6 0c0 2-3 3-3 5"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="achievement-title">¿?</div>
+                        <div class="badge badge-locked">Bloqueado</div>
+                    </div>
+                </div>
+                <div class="achievement-desc">Oculto. Se revelará al desbloquear.</div>
+                <div class="progress"><span style="width:0%"></span></div>
+                <div class="progress-label">Progreso 0%</div>
+            </article>
+        </div>
+        
+        
+        </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+            <a href="/terminos.html">Términos y Condiciones</a>
+            <span>•</span>
+            <a href="/privacidad.html">Aviso de Privacidad</a>
+            <span>•</span>
+            <a href="/suscripciones.html">Política de Suscripciones</a>
+            <span>•</span>
+            <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+        </p>
+    </footer>
+
+<script src="../../js/achievementCatalog.js"></script>
+<script>(function(){var p=location.pathname;var i=p.indexOf('/public/');var pre='';if(i!==-1){var tail=p.substring(i+8);var levels=tail.split('/').length-1;for(var j=0;j<levels;j++)pre+='../';}else{pre='/public/';}try{if(!window.__ME_PROMISE){window.__ME_PROMISE=fetch(pre+'me.php?t='+Date.now(),{credentials:'include',cache:'no-store'}).then(function(r){return r.json();}).then(function(data){if(data&&data.csrf){window.CSRF_TOKEN=data.csrf;window.csrf_token=data.csrf;}var role=(data&&data.user&&data.user.role)?String(data.user.role):'user';var ak=(data&&data.user&&data.user.access_key_status)?String(data.user.access_key_status):String(data.access_key_status||'pending');var userStatus=(data&&data.user&&data.user.user_status)?String(data.user.user_status):String(data.user_status||'');var subActive=!!(data.subscription&&data.subscription.active);var allowAccess=(role==='admin'||role==='coach'||subActive===true||ak==='active'||userStatus==='active'||!!data.access_granted);window.access_granted=!!allowAccess;return{ok:true,status:200,data:data};}).catch(function(){return{ok:false,status:0,data:{authenticated:false}}});}}catch(e){}})();</script>
+<script src="../../js/achievementEngine.js?v=4"></script>
+<script>
+(function(){
+  function getPre(){ try { return (typeof getPublicPrefix==='function') ? getPublicPrefix() : '../../'; } catch(_){ return '../../'; } }
+  setTimeout(function(){
+    try {
+      if (!window.AchievementEngine || typeof window.AchievementEngine.getLevel!=='function') {
+        var s=document.createElement('script');
+        s.src = getPre() + 'js/achievementEngine.js?v=' + Date.now();
+        document.head.appendChild(s);
+      }
+    } catch(_){}
+  }, 250);
+})();
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+<script>
+var urlParams = new URLSearchParams(window.location.search);
+var viewUserId = urlParams.get('userId');
+function refreshMini(){
+    if (!window.AchievementEngine) return;
+    var lvl = window.AchievementEngine.getLevel();
+    var xp = window.AchievementEngine.getXPProgress();
+    var last = window.AchievementEngine.getLastUnlockedAchievement();
+    var numEl = document.getElementById('levelNumber');
+    var titleEl = document.getElementById('levelTitle');
+    var fillEl = document.getElementById('levelXPFill');
+    var xpLabelEl = document.getElementById('xpLabelNew');
+    var lastWrap = document.getElementById('lastAchievWrap');
+    var lastEl = document.getElementById('lastAchievNew');
+    var pct = (xp && typeof xp.percent==='number') ? xp.percent : 0;
+    if (numEl) numEl.textContent = String(lvl||1);
+    if (titleEl) titleEl.textContent = 'Nivel ' + String(lvl||1);
+    if (fillEl) fillEl.style.width = String(pct) + '%';
+    if (xpLabelEl) xpLabelEl.textContent = String((xp && typeof xp.xp==='number') ? xp.xp : 0) + ' / ' + String((xp && typeof xp.needed==='number') ? xp.needed : 100) + ' XP';
+    if (lastEl) lastEl.textContent = last && last.title ? last.title : 'Primer logro en camino…';
+    if (lastWrap) lastWrap.style.display = (last && last.title) ? 'flex' : 'none';
+}
+function setBackLink(){
+    var backBtn = document.querySelector('a.back-btn');
+    if (!backBtn) return;
+    if (viewUserId) {
+        backBtn.href = 'espacio.html?userId=' + viewUserId + '&t=' + Date.now();
+    } else {
+        backBtn.href = 'espacio.html?t=' + Date.now();
+    }
+}
+window.addEventListener('achiev:hydrated', function(){
+    var root = document.getElementById('achievContent');
+    var lvl = document.getElementById('levelPanel');
+    if (root) root.style.display = 'block';
+    if (lvl) lvl.style.visibility = 'visible';
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(false);
+    if (window.AchievementEngine) window.AchievementEngine.updateAchievementUI();
+    setBackLink();
+    if (window.AchievementEngine && window.AchievementEngine.refreshLastFromBackend) window.AchievementEngine.refreshLastFromBackend();
+});
+window.addEventListener('achiev:progress', function(){
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(false);
+    if (window.AchievementEngine) window.AchievementEngine.updateAchievementUI();
+});
+window.addEventListener('achiev:unlocked', function(){
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(true);
+    if (window.AchievementEngine) window.AchievementEngine.updateAchievementUI();
+});
+window.addEventListener('achiev:levelUp', function(){
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(true);
+    if (window.AchievementEngine) window.AchievementEngine.updateAchievementUI();
+});
+window.addEventListener('load', function(){
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(false);
+});
+window.addEventListener('pageshow', function(){
+    if (window.AchievementEngine) window.AchievementEngine.updateXPUI(false);
+});
+</script>
+<script>
+(function(){
+    try {
+        var ran = false;
+        function prefix(){
+            var p = location.pathname||'';
+            var i = p.indexOf('/public/');
+            if (i === -1) return '/public/';
+            var tail = p.substring(i+8);
+            var levels = tail.split('/').length - 1;
+            var pre = '';
+            for (var j=0;j<levels;j++) pre += '../';
+            return pre;
+        }
+        function normData(obj){
+            var ids = [];
+            var prog = {};
+            if (obj && obj.data) {
+                if (Array.isArray(obj.data)) { ids = obj.data; }
+                else {
+                    ids = Array.isArray(obj.data.unlocked) ? obj.data.unlocked : [];
+                    prog = (obj.data.progress && typeof obj.data.progress==='object') ? obj.data.progress : {};
+                }
+            } else if (Array.isArray(obj)) {
+                ids = obj;
+            } else {
+                ids = Array.isArray(obj && obj.unlocked) ? obj.unlocked : [];
+                prog = (obj && obj.progress && typeof obj.progress==='object') ? obj.progress : {};
+            }
+            return { ids: ids, prog: prog };
+        }
+        setTimeout(function(){
+            if (ran) return;
+            var root = document.getElementById('achievContent');
+            var ready = root && root.style.display === 'block';
+            if (ready) return;
+            if (!window.AchievementEngine) return;
+            var pre = prefix();
+            var params = new URLSearchParams(window.location.search);
+            var viewId = params.get('userId');
+            var q = viewId ? ('?user_id=' + encodeURIComponent(viewId) + '&t=' + Date.now()) : ('?t=' + Date.now());
+            Promise.all([
+                fetch(pre + 'api/estadisticas.php' + q, { credentials: 'include' }).then(function(r){ return r.json(); }),
+                fetch(pre + 'api/logros_usuario.php' + q, { credentials: 'include' }).then(function(r){ return r.json(); })
+            ]).then(function(arr){
+                var stats = arr[0];
+                var logros = arr[1];
+                var data = stats && stats.data ? stats.data : stats;
+                var np = normData(logros);
+                var st = window.AchievementEngine.loadAchievementState();
+                st.xp = (data && typeof data.xp==='number') ? Number(data.xp||0) : Number(st.xp||0);
+                st.level = (data && typeof data.nivel==='number') ? Number(data.nivel||1) : Number(st.level||1);
+                st.routinesCompleted = (data && data.metricas && typeof data.metricas.routinesCompleted==='number') ? Number(data.metricas.routinesCompleted||0) : Number(st.routinesCompleted||0);
+                st.routinesStreak = (data && data.metricas && typeof data.metricas.routinesStreak==='number') ? Number(data.metricas.routinesStreak||0) : Number(st.routinesStreak||0);
+                st.techniquesViewed = (data && data.metricas && typeof data.metricas.techniquesViewed==='number') ? Number(data.metricas.techniquesViewed||0) : Number(st.techniquesViewed||0);
+                st.achievementsUnlocked = Array.isArray(np.ids) ? np.ids : (Array.isArray(st.achievementsUnlocked) ? st.achievementsUnlocked : []);
+                st.achProgress = (np.prog && typeof np.prog==='object') ? np.prog : (st.achProgress && typeof st.achProgress==='object' ? st.achProgress : {});
+                window.AchievementEngine.saveAchievementState(st);
+                ran = true;
+                try { window.dispatchEvent(new CustomEvent('achiev:hydrated', { detail:{ userId: (viewId||'') } })); } catch(e){}
+                window.AchievementEngine.updateXPUI(false);
+                window.AchievementEngine.updateAchievementUI();
+            }).catch(function(){});
+        }, 900);
+    } catch(e){}
+})();
+</script>
+</body>
+</html>

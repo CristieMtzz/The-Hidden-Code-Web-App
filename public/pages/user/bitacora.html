@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.1">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+    <style>
+        :root {
+            --primary: #fdb931;
+            --primary-dark: #d49618;
+            --dark-bg: #000000;
+            --card-bg: #0a0a0a;
+            --text-muted: #888;
+            --card-radius: 24px;
+            --btn-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: white;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-wrapper {
+            padding-top: 100px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #151515 0%, #000000 80%);
+            background-attachment: fixed;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 24px;
+        }
+        .page-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 48px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff 0%, #bbb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 16px;
+            transition: color 0.2s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Anton', sans-serif;
+        }
+        .back-btn:hover { color: var(--primary); }
+
+        .btn-create {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: var(--btn-radius);
+            font-family: 'Anton', sans-serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(253, 185, 49, 0.25);
+            background: var(--primary-dark);
+        }
+
+        /* Grid */
+        .log-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .log-card {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--card-radius);
+            transition: var(--transition);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .log-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(253, 185, 49, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .log-card.selected {
+            border-color: var(--primary);
+            background: rgba(253, 185, 49, 0.08);
+        }
+
+        .card-content {
+            padding: 32px;
+            flex-grow: 1;
+        }
+
+        .log-date {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .log-title {
+            font-size: 32px;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+        .log-preview {
+            color: #999;
+            font-size: 16px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 32px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .log-badge {
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+        .log-card:hover .log-badge {
+            border-color: rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .arrow-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #666;
+            transition: var(--transition);
+        }
+        .log-card:hover .arrow-icon {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* Form Container */
+        .form-container {
+            background: #111;
+            border: 1px solid #222;
+            padding: 40px;
+            border-radius: var(--card-radius);
+            max-width: 900px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .input-dark {
+            width: 100%;
+            background: #080808;
+            border: 1px solid #333;
+            padding: 16px 20px;
+            color: white;
+            margin-bottom: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            border-radius: 12px;
+            transition: border-color 0.2s;
+        }
+        .input-dark:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: #0f0f0f;
+        }
+        .input-dark::placeholder { color: #444; }
+
+        .note-hint {
+            color: #fdb931;
+            font-size: 14px;
+            text-transform: uppercase;
+            display:block;
+            margin-bottom:12px;
+            font-family:'Anton';
+            letter-spacing:1px;
+        }
+        .note-helper {
+            color: #e5e5e5;
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .note-counter {
+            color: #666;
+            font-size: 12px;
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 12px;
+        }
+        .note-counter.ok { color: #6ee7b7; }
+        .note-counter.warn { color: #fdb931; }
+        .note-counter.limit { color: #ef4444; }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 0 16px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            font-family: 'Anton', sans-serif;
+        }
+        .delete-btn:hover { color: #ef4444; }
+
+        /* Buttons */
+        .btn-primary-action {
+            background: var(--primary);
+            color: #000;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 1px;
+            padding: 16px 32px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: var(--btn-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            clip-path: none;
+        }
+        .btn-primary-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(253, 185, 49, 0.2);
+            background: var(--primary-dark);
+        }
+        .btn-primary-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin: 16px 0 24px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.02);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .progress-bar {
+            height: 8px;
+            background: #222;
+            border-radius: 4px;
+            overflow: hidden;
+            flex: 1;
+        }
+        .progress-bar > span {
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: #22c55e;
+            border-radius: 4px;
+        }
+        .progress-text {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .progress-label {
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* Checkbox */
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #444;
+            border-radius: 6px;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .check-box.checked {
+            background: #22c55e;
+            border-color: #22c55e;
+            position: relative;
+        }
+        .check-box.checked::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 6px;
+            width: 5px;
+            height: 10px;
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            transform: rotate(45deg);
+        }
+
+        .note-badge {
+            background: #1f2937;
+            color: #22c55e;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Table */
+        #routineDetailTable {
+            background: transparent !important;
+            border: none !important;
+            border-spacing: 0 8px;
+            border-collapse: separate !important;
+        }
+        #routineDetailTable thead th {
+            border: none !important;
+            color: #666 !important;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 16px 8px 16px !important;
+        }
+        #routineDetailTable tbody td {
+            background: rgba(255,255,255,0.03);
+            border: none !important;
+            padding: 16px !important;
+            color: #ddd !important;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        #routineDetailTable tbody tr:hover td {
+            background: rgba(255,255,255,0.06);
+        }
+        #routineDetailTable tbody tr td:first-child { border-radius: 12px 0 0 12px; }
+        #routineDetailTable tbody tr td:last-child { border-radius: 0 12px 12px 0; }
+
+        /* Helper */
+        .hidden { display: none !important; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .page-wrapper { padding-top: 100px; }
+            .container-fluid { padding: 0 16px; }
+            
+            .header-flex { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                gap: 20px; 
+                border-bottom: none;
+                margin-bottom: 20px;
+            }
+            .page-title { font-size: 36px; }
+            .btn-create { width: 100%; justify-content: center; }
+            
+            .log-grid { grid-template-columns: 1fr; gap: 20px; }
+            .log-card { min-height: auto; padding: 24px; }
+            .card-content { padding: 0; margin-bottom: 20px; }
+            .log-title { font-size: 26px; }
+            .card-footer { padding: 0; border: none; background: transparent; }
+            
+            .form-container { padding: 24px; border-radius: 20px; }
+            
+            /* Mobile Table Fixes */
+            #routineDetailTable { display: block; width: 100%; }
+            #routineDetailTable thead { display: none; }
+            #routineDetailTable tbody { display: block; width: 100%; }
+            #routineDetailTable tr { display: block; width: 100%; margin-bottom: 0; }
+            #routineDetailTable td { display: block; width: 100%; padding: 0 !important; border: none !important; background: transparent !important; }
+
+            /* Mobile Table Cards */
+            .mobile-exercise {
+                background: #161616;
+                border: 1px solid #222;
+                border-radius: 16px;
+                padding: 20px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                margin-bottom: 16px;
+                overflow: hidden;
+            }
+            .mobile-exercise-header {
+                font-size: 20px;
+                color: var(--primary);
+                font-family: 'Anton', sans-serif;
+                margin-bottom: 16px;
+                line-height: 1.2;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                padding-bottom: 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                word-break: break-word;
+            }
+            .mobile-exercise-header span:first-child { flex: 1; padding-right: 12px; }
+            .mobile-row { 
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid rgba(255,255,255,0.05); 
+                padding: 10px 0;
+            }
+            .mobile-row:last-child { border-bottom: none; }
+            .mobile-label { 
+                font-size: 11px; 
+                color: #888; 
+                text-transform: uppercase; 
+                letter-spacing: 1px; 
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+            .mobile-value { 
+                font-size: 14px; 
+                color: #fff; 
+                font-weight: 500;
+                text-align: right;
+                word-break: break-word;
+                padding-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="espacio.html">Tu Espacio</a>
+            <a href="perfil.html">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+    <div class="container-fluid">
+        
+        <!-- View: List -->
+        <div id="viewList">
+            <div class="header-flex">
+                <div>
+                    <a href="espacio.html" class="back-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        VOLVER
+                    </a>
+                    <h1 class="page-title">Bitácora de Entrenamiento</h1>
+                </div>
+                <button id="btnNewLog" class="btn-create hidden">NUEVA ENTRADA</button>
+                <button id="btnSelectMode" class="btn-create hidden" style="background:#111; color:#fff; border:1px solid #333;">SELECCIONAR</button>
+            </div>
+            <div id="bulkActions" class="hidden" style="margin: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; background:#0d0d0d; border:1px solid #222; padding:12px;">
+                <div id="bulkCount" style="font-size: 13px; color: #a3a3a3;">0 bitácoras seleccionadas</div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button id="btnSelectAll" class="btn-primary-action" style="background:#fdb931; color:#000;">Seleccionar todo</button>
+                    <button id="btnClearSelection" class="btn-primary-action" style="background:#fdb931; color:#000;">Quitar selección</button>
+                    <button id="btnBulkDelete" class="btn-primary-action" disabled style="opacity: 0.5; cursor: not-allowed;">Eliminar seleccionadas</button>
+                </div>
+            </div>
+
+            <div id="loading" style="color: #666; text-align: center; font-family:'Anton'; text-transform:uppercase;">Cargando entradas...</div>
+            <div id="logsContainer" class="log-grid"></div>
+            <div id="emptyState" class="hidden" style="text-align: center; color: #666; padding: 40px; grid-column: 1/-1; font-family:'Inter';">
+                No hay entradas registradas todavía.
+            </div>
+        </div>
+
+        <!-- View: Form (Create/Edit) -->
+        <div id="viewForm" class="hidden">
+            <a href="#" id="cancelForm" class="back-btn">CANCELAR</a>
+            <h1 class="page-title" style="margin-bottom: 24px;" id="formTitle">NUEVA ENTRADA</h1>
+            
+            <div class="form-container">
+                <input type="hidden" id="editLogId">
+                
+                <label style="color: #888; font-size: 12px; text-transform: uppercase; display:block; margin-bottom:8px; font-family:'Anton'; letter-spacing:1px;">Título</label>
+                <input type="text" id="logTitle" class="input-dark" placeholder="Ej: Entrenamiento de Pierna - Semana 1">
+                
+                <label style="color: #888; font-size: 12px; text-transform: uppercase; display:block; margin-bottom:8px; font-family:'Anton'; letter-spacing:1px;">Contenido / Notas</label>
+                <textarea id="logContent" class="input-dark" rows="12" placeholder="Registra aquí tus sensaciones, pesos levantados, fatiga, etc..."></textarea>
+                
+                <div id="routineProgress" class="progress-wrapper">
+                    <div class="progress-label">entrenamiento</div>
+                    <div class="progress-bar"><span></span></div>
+                    <div class="progress-text">100% Completado</div>
+                </div>
+                
+                <div id="routineDetail" class="hidden" style="margin-top:16px;">
+                    <table id="routineDetailTable" style="width:100%; border-collapse: collapse; background:#0d0d0d; border:1px solid #222;">
+                        <thead>
+                            <tr style="color:#888; font-size:12px; text-transform:uppercase; letter-spacing:1px;">
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:16%;">Músculo</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:24%;">Ejercicio</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:10%;">Series</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:14%;">Repeticiones</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:13%;">Peso Plan</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:13%;">Descanso</th>
+                                <th style="padding:10px; border-bottom:1px solid #222; text-align:left; width:13%;">RPE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="routineDetailBody"></tbody>
+                    </table>
+                </div>
+                
+                <label class="note-hint">Nota (Opcional)</label>
+                <div id="noteHelper" class="note-helper">Comparte cómo te sentiste al terminar. Puedes mencionar <strong>energía</strong>, <strong>fatiga</strong>, <strong>dificultad</strong>, <strong>dolor</strong> o <strong>motivación</strong>. Esto ayuda a ajustar tu plan.</div>
+                <textarea id="userNote" class="input-dark" rows="3" maxlength="250" placeholder="Opcional: agrega una nota de hasta 250 caracteres"></textarea>
+                <div id="noteCounter" class="note-counter">0/250</div>
+                <div id="noteInfo" class="hidden" style="color:#666; font-size:12px; margin-top:6px;">Solo el atleta puede guardar su nota</div>
+                
+                <div style="margin-top: 32px; display: flex; justify-content: space-between; align-items: center;">
+                    <button id="btnDelete" class="delete-btn hidden">ELIMINAR ENTRADA</button>
+                    <button id="btnSave" class="btn-primary-action">
+                        GUARDAR
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button id="btnInlineEditNote" class="hidden" style="margin-left:auto; margin-right:12px; background: transparent; border: 1px solid #333; color: #fff; padding: 10px 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Editar Nota</button>
+                    <button id="btnSaveNote" class="btn-primary-action" style="margin-left:auto;">Guardar Nota</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <span>•</span>
+        <a href="/privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="/suscripciones.html">Política de Suscripciones</a>
+        <span>•</span>
+        <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+    </p>
+</footer>
+
+<script>
+let CONTEXT_READY = false;
+let TARGET_USER_ID = null;
+const PAGE_TAG = '[bitacora]';
+let currentUser = null;
+document.addEventListener('DOMContentLoaded', async function() {
+    let logs = [];
+    let selectedLogIds = new Set();
+    let logsAbort = null;
+    let selectionMode = false;
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, function(s){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]);}); }
+    
+    // Elements
+    const views = {
+        list: document.getElementById('viewList'),
+        form: document.getElementById('viewForm')
+    };
+    const bulkActions = document.getElementById('bulkActions');
+    const bulkCount = document.getElementById('bulkCount');
+    const btnBulkDelete = document.getElementById('btnBulkDelete');
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewUserId = urlParams.get('userId');
+    const viewRoutineId = urlParams.get('routineId');
+
+    async function resolveUserContext() {
+        try { console.log(PAGE_TAG, '[context] resolving user'); } catch(e) {}
+        const loadingEl = document.getElementById('loading');
+        let tries = 0; let maxDelay = 6000; let done = false; let reloadedOnce = false; let ctxAbort = null;
+        function setLoadingMessage(msg){ if (!loadingEl || done) return; loadingEl.classList.remove('hidden'); loadingEl.style.display='block'; loadingEl.textContent = msg; }
+        while (!done) {
+            tries++;
+            try {
+                if (ctxAbort) { try { ctxAbort.abort(); } catch(_){} }
+                ctxAbort = new AbortController();
+                const signal = ctxAbort.signal;
+                const timeoutMs = 2500;
+                const timer = setTimeout(function(){ try { ctxAbort.abort(); } catch(_){} }, timeoutMs);
+                const r = await fetch('../../me.php?t=' + Date.now() + '&retry=' + String(tries), { credentials: 'include', cache: 'no-store', signal, headers: { 'Accept': 'application/json', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' } });
+                if (r.status === 401) { window.location.href = 'login.html'; return; }
+                const txt = await r.text();
+                let data; try { data = JSON.parse(txt); } catch(_) { throw new Error('invalid_json'); }
+                if (!data || !data.authenticated) { throw new Error('not_authenticated'); }
+                window.CSRF_TOKEN = data.csrf || '';
+                currentUser = data.user;
+                const role = currentUser.role;
+                TARGET_USER_ID = (role === 'admin' || role === 'coach') && viewUserId ? viewUserId : currentUser.id;
+                const navTuEspacio = document.querySelector('.nav-links a[href="espacio.html"]');
+                if (navTuEspacio && (role === 'admin' || role === 'coach')) {
+                    navTuEspacio.remove();
+                }
+                if ((role === 'admin' || role === 'coach') && viewUserId) {
+                    try {
+                        const r2 = await fetch('../../me.php?view_user_id=' + viewUserId + '&t=' + Date.now(), { credentials: 'include', cache: 'no-store', headers: { 'Accept': 'application/json', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' } });
+                        const txt2 = await r2.text();
+                        let targetData; try { targetData = JSON.parse(txt2); } catch(_) { targetData = null; }
+                        if (targetData && targetData.user) {
+                            currentUser.viewingTarget = targetData.user;
+                            const t = document.querySelector('.page-title');
+                            if (t) t.innerHTML += ` <span style="color: #666; font-size: 20px;">/ ${escapeHtml(targetData.user.name)}</span>`;
+                        }
+                    } catch(e) {
+                        console.error(PAGE_TAG, e);
+                        if (typeof showToast === 'function') showToast('Error al cargar el atleta objetivo', 'error');
+                    }
+                }
+                CONTEXT_READY = true;
+                done = true;
+                try { console.log(PAGE_TAG, '[context] ready for user:', TARGET_USER_ID); } catch(e) {}
+                clearTimeout(timer);
+            } catch(e) {
+                const delay = Math.min(Math.pow(1.7, Math.min(tries, 6)) * 250, maxDelay);
+                setLoadingMessage('Cargando entradas… Autenticando… Reintentando en ' + Math.round(delay/1000) + 's (' + tries + ')');
+                await new Promise(res => setTimeout(res, delay));
+                if (!reloadedOnce && tries >= 6) {
+                    reloadedOnce = true;
+                    try { window.location.reload(); } catch(_){}
+                }
+            }
+        }
+        const backBtn = document.querySelector('a.back-btn');
+        if (backBtn) backBtn.onclick = function(e){ e.preventDefault(); goBackToUserSpace(); };
+        const btnNew = document.getElementById('btnNewLog');
+        const btnSelectMode = document.getElementById('btnSelectMode');
+        if (btnNew) {
+            if (currentUser && currentUser.role === 'user') {
+                btnNew.classList.add('hidden');
+            } else {
+                btnNew.classList.remove('hidden');
+            }
+        }
+        if (btnSelectMode) {
+            if (currentUser && currentUser.role === 'user') {
+                btnSelectMode.classList.add('hidden');
+            } else {
+                btnSelectMode.classList.remove('hidden');
+                btnSelectMode.onclick = function() {
+                    selectionMode = !selectionMode;
+                    if (!selectionMode) selectedLogIds = new Set();
+                    btnSelectMode.textContent = selectionMode ? 'CANCELAR SELECCIÓN' : 'SELECCIONAR';
+                    renderList();
+                    updateBulkActions();
+                };
+            }
+        }
+    }
+    await resolveUserContext();
+    if (!CONTEXT_READY) return;
+    loadLogs();
+
+    // Navigation
+    function showView(name) {
+        Object.values(views).forEach(el => el.classList.add('hidden'));
+        views[name].classList.remove('hidden');
+    }
+    
+    document.getElementById('cancelForm').onclick = (e) => { e.preventDefault(); showView('list'); };
+    
+    document.getElementById('btnNewLog').onclick = () => {
+        openForm();
+    };
+    const logsContainer = document.getElementById('logsContainer');
+    if (logsContainer) {
+        logsContainer.addEventListener('click', function(ev) {
+            const del = ev.target.closest('.delete-btn');
+            if (del) {
+                ev.stopPropagation();
+                const id = del.getAttribute('data-id');
+                deleteLog(id, del);
+                return;
+            }
+            const editBadge = ev.target.closest('.edit-note-badge');
+            if (editBadge) {
+                return;
+            }
+            const openBadge = ev.target.closest('.open-interface-badge');
+            if (openBadge) {
+                ev.stopPropagation();
+                const id = openBadge.getAttribute('data-id');
+                const found = Array.isArray(logs) ? logs.find(function(l){return String(l.id_log)===String(id);}) : null;
+                if (found) openForm(found);
+                return;
+            }
+            const cardEl = ev.target.closest('.log-card');
+            if (cardEl && selectionMode && currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach')) {
+                ev.stopPropagation();
+                const idStr = String(cardEl.getAttribute('data-id'));
+                if (idStr) {
+                    if (selectedLogIds.has(idStr)) selectedLogIds.delete(idStr); else selectedLogIds.add(idStr);
+                    renderList();
+                    updateBulkActions();
+                }
+                return;
+            }
+        });
+        logsContainer.addEventListener('change', function(ev) {
+            const chk = ev.target.closest('.log-select');
+            if (chk) {
+                ev.stopPropagation();
+                const idStr = String(chk.getAttribute('data-id'));
+                if (chk.checked) selectedLogIds.add(idStr); else selectedLogIds.delete(idStr);
+                updateBulkActions();
+            }
+        });
+    }
+
+    // Load
+    let logsLoadTries = 0;
+    let logsReloadedOnce = false;
+    function loadLogs() {
+        if (!CONTEXT_READY || !TARGET_USER_ID) { try { console.log(PAGE_TAG, 'context not ready, skip loadLogs'); } catch(e) {} return; }
+        let url = '../../api_bitacora.php?user_id=' + TARGET_USER_ID;
+        url += '&nocache=' + Date.now();
+        try { console.log(PAGE_TAG, 'request url=', url); } catch(e) {}
+        const loadingEl = document.getElementById('loading');
+        loadingEl.classList.remove('hidden');
+        loadingEl.textContent = 'Cargando entradas...';
+        loadingEl.style.cursor = 'default';
+        loadingEl.onclick = null;
+        if (logsAbort) { try { logsAbort.abort(); } catch(e) {} }
+        logsAbort = new AbortController();
+        const signal = logsAbort.signal;
+        const timeoutMs = 2500;
+        const timer = setTimeout(function(){ try { logsAbort.abort(); } catch(_){} }, timeoutMs);
+        fetch(url, { credentials: 'include', cache: 'no-store', headers: { 'Accept': 'application/json', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' }, signal })
+            .then(async (r) => {
+                const status = r.status;
+                let payload; let text = '';
+                try { payload = await r.json(); text = JSON.stringify(payload); } catch (e) { try { text = await r.text(); } catch(_) { text = ''; } }
+                try { console.log(PAGE_TAG, 'status=', status, 'payload=', text); } catch(e) {}
+                loadingEl.classList.add('hidden');
+                logs = (payload && payload.data) ? payload.data : [];
+                renderList();
+                if (viewRoutineId) {
+                    const foundLog = Array.isArray(logs) ? logs.find(function(l){ return String(l.id_rutina) === String(viewRoutineId); }) : null;
+                    if (foundLog) openForm(foundLog);
+                }
+                clearTimeout(timer);
+            })
+            .catch(err => {
+                if (err && err.name === 'AbortError') return;
+                loadingEl.classList.remove('hidden');
+                logsLoadTries++;
+                const delay = Math.min(Math.pow(1.7, Math.min(logsLoadTries, 6)) * 250, 6000);
+                loadingEl.textContent = 'Cargando entradas… Reintentando en ' + Math.round(delay/1000) + 's (' + logsLoadTries + ')';
+                setTimeout(loadLogs, delay);
+                if (typeof showToast === 'function') showToast('Error al cargar entradas de la bitácora', 'error');
+                if (!logsReloadedOnce && logsLoadTries >= 6) { logsReloadedOnce = true; try { window.location.reload(); } catch(_){} }
+            });
+    }
+    function goBackToUserSpace() {
+        const role = currentUser && currentUser.role ? currentUser.role : null;
+        const url = (role === 'admin' || role === 'coach')
+            ? 'espacio.html?userId=' + TARGET_USER_ID
+            : 'espacio.html';
+        try { console.log('[nav]', 'back to', url); } catch(e) {}
+        let changed = false;
+        function direct(){ if (!changed) { changed = true; window.location.href = url; } }
+        const before = location.href;
+        try { history.back(); } catch(_) { direct(); return; }
+        setTimeout(function(){ if (!changed && location.href === before) direct(); }, 500);
+    }
+
+    function updateBulkActions() {
+        if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'coach')) return;
+        const count = selectedLogIds.size;
+        if (!bulkActions) return;
+        if (selectionMode || count > 0) {
+            bulkActions.classList.remove('hidden');
+            if (bulkCount) bulkCount.textContent = count + (count === 1 ? ' bitácora seleccionada' : ' bitácoras seleccionadas');
+            if (btnBulkDelete) {
+                btnBulkDelete.disabled = count === 0;
+                btnBulkDelete.style.opacity = count === 0 ? '0.5' : '';
+                btnBulkDelete.style.cursor = count === 0 ? 'not-allowed' : '';
+            }
+        } else {
+            if (bulkCount) bulkCount.textContent = '0 bitácoras seleccionadas';
+            if (btnBulkDelete) {
+                btnBulkDelete.disabled = true;
+                btnBulkDelete.style.opacity = '0.5';
+                btnBulkDelete.style.cursor = 'not-allowed';
+            }
+            bulkActions.classList.add('hidden');
+        }
+    }
+
+    async function renderList() {
+        const container = document.getElementById('logsContainer');
+        const emptyEl = document.getElementById('emptyState');
+        container.innerHTML = '';
+        
+        if (logs.length === 0) {
+            const isCoachView = !!viewUserId && currentUser && (currentUser.role === 'coach' || currentUser.role === 'admin');
+            const canCreate = currentUser && (currentUser.role === 'coach' || currentUser.role === 'admin');
+            if (isCoachView) {
+                const targetName = currentUser.viewingTarget && currentUser.viewingTarget.name ? currentUser.viewingTarget.name : 'este atleta';
+                emptyEl.innerHTML = `
+                    <h2 style="font-family:'Anton',sans-serif; font-size:22px; text-transform:uppercase; letter-spacing:1px; color:#fff; margin-bottom:12px;">Sin registros en la bitácora</h2>
+                    <p style="max-width:520px; margin:0 auto; font-size:14px; line-height:1.6; color:#a3a3a3;">
+                        Aún no hay notas registradas para ${targetName}. Puedes crear una entrada para dejar un resumen de la sesión o animarle a registrar sus sensaciones después de entrenar.
+                    </p>
+                    ${canCreate ? `<button id="emptyNewLogBtn" class="btn-primary-action" style="margin-top:24px;">Crear primera entrada</button>` : ``}
+                `;
+            } else {
+                emptyEl.innerHTML = `
+                    <h2 style="font-family:'Anton',sans-serif; font-size:22px; text-transform:uppercase; letter-spacing:1px; color:#fff; margin-bottom:12px;">Tu bitácora está vacía</h2>
+                    <p style="max-width:520px; margin:0 auto; font-size:14px; line-height:1.6; color:#a3a3a3;">
+                        Las entradas se generan automáticamente cuando finalizas una sesión en Rutinas.
+                    </p>
+                    ${canCreate ? `<button id="emptyNewLogBtn" class="btn-primary-action" style="margin-top:24px;">Crear primera entrada</button>` : ``}
+                `;
+            }
+            emptyEl.classList.remove('hidden');
+            const btnEmpty = document.getElementById('emptyNewLogBtn');
+            if (btnEmpty) btnEmpty.onclick = () => openForm();
+            return;
+        }
+        emptyEl.classList.add('hidden');
+
+        // Build completion map from routines to show a check icon on completed sessions
+        let completionMap = {};
+        const needsRoutineData = logs.some(l => !!l.id_rutina);
+        if (needsRoutineData) {
+            try {
+                let rUrl = '../../api_rutinas.php';
+                if (viewUserId) rUrl += '?user_id=' + viewUserId;
+                const rRes = await fetch(rUrl, { credentials: 'include' }).then(r => r.json());
+                const routines = rRes.data || [];
+                routines.forEach(rt => {
+                    let content = [];
+                    try { content = typeof rt.contenido === 'string' ? JSON.parse(rt.contenido) : (Array.isArray(rt.contenido) ? rt.contenido : []); } catch(e) {}
+                    const total = content.length;
+                    const done = content.filter(ex => ex && ex.completed).length;
+                    completionMap[rt.id_rutina] = (total > 0 && done === total);
+                });
+            } catch (e) {
+                completionMap = {};
+            }
+        }
+
+        logs.forEach(log => {
+            const card = document.createElement('div');
+            card.className = 'log-card';
+            card.setAttribute('data-id', String(log.id_log));
+            
+            // Date format
+            const d = new Date(log.fecha);
+            const dateStr = d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+            const canDelete = currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach');
+            const isCompletedSession = !!log.id_rutina && completionMap[log.id_rutina] === true;
+            const completedIcon = isCompletedSession ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '';
+            const canEditNote = currentUser && currentUser.role === 'user' && String(log.id_usuario) === String(currentUser.id);
+            const isSelected = selectedLogIds.has(String(log.id_log));
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <div class="log-date">${dateStr}</div>
+                    <div class="log-title" style="display:flex; align-items:center; gap:8px;">
+                        ${canDelete ? `<input type="checkbox" class="log-select" data-id="${log.id_log}" ${isSelected ? 'checked' : ''} style="transform:scale(1.3); accent-color:#fdb931; cursor:pointer;">` : ``}
+                        ${completedIcon}<span>${escapeHtml(log.titulo)}</span>
+                    </div>
+                    <div class="log-preview">${escapeHtml(log.contenido || '')}</div>
+                </div>
+                <div class="card-footer">
+                    <div class="log-badge open-interface-badge" data-id="${log.id_log}">IR A LA INTERFAZ</div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        ${log.nota_usuario ? `<span class="note-badge">Con nota</span>` : ``}
+                        ${canDelete ? `<button class="delete-btn" data-id="${log.id_log}">ELIMINAR</button>` : ``}
+                        <div class="arrow-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                    </div>
+                </div>
+            `;
+            
+            card.onclick = (e) => {
+                if (e && e.target && e.target.closest && e.target.closest('.log-select')) {
+                    return;
+                }
+                if (selectionMode && canDelete) {
+                    const idStr = String(log.id_log);
+                    if (selectedLogIds.has(idStr)) selectedLogIds.delete(idStr); else selectedLogIds.add(idStr);
+                    renderList();
+                    updateBulkActions();
+                } else {
+                    openForm(log);
+                }
+            };
+            const readBadgeEl = card.querySelector('.log-badge');
+            if (readBadgeEl) readBadgeEl.setAttribute('data-id', String(log.id_log));
+            if (isSelected) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+            container.appendChild(card);
+        });
+        updateBulkActions();
+    }
+
+    // Form
+    function openForm(log = null) {
+        const isEdit = !!log;
+        document.getElementById('editLogId').value = isEdit ? log.id_log : '';
+        const isViewingTarget = !!(currentUser && currentUser.viewingTarget);
+        const isUserReadOnlyFlag = (currentUser && currentUser.role === 'user') || isViewingTarget;
+        document.getElementById('formTitle').textContent = isEdit ? (isUserReadOnlyFlag ? (log.titulo || 'ENTRADA') : 'EDITAR ENTRADA') : 'NUEVA ENTRADA';
+        document.getElementById('logTitle').value = isEdit ? log.titulo : '';
+        document.getElementById('logContent').value = isEdit ? log.contenido : '';
+        
+        const isUserReadOnly = isUserReadOnlyFlag;
+        const inputTitle = document.getElementById('logTitle');
+        const inputContent = document.getElementById('logContent');
+        const btnSave = document.getElementById('btnSave');
+        const routineProgress = document.getElementById('routineProgress');
+        const userNoteEl = document.getElementById('userNote');
+        const noteCounterEl = document.getElementById('noteCounter');
+        const btnSaveNote = document.getElementById('btnSaveNote');
+        const btnInlineEditNote = document.getElementById('btnInlineEditNote');
+        const canSaveNote = !!(isEdit && currentUser && currentUser.role === 'user' && String(log.id_usuario) === String(currentUser.id));
+        const noteInfoEl = document.getElementById('noteInfo');
+        
+        inputTitle.readOnly = isUserReadOnly;
+        inputContent.readOnly = isUserReadOnly;
+        if (isUserReadOnly) { btnSave.classList.add('hidden'); } else { btnSave.classList.remove('hidden'); }
+        
+        if (isEdit) {
+            if (isUserReadOnly) {
+                inputTitle.style.display = 'none';
+                inputTitle.previousElementSibling && (inputTitle.previousElementSibling.style.display = 'none');
+                inputContent.style.display = 'none';
+                inputContent.previousElementSibling && (inputContent.previousElementSibling.style.display = 'none');
+                routineProgress.style.display = 'flex';
+                if (canSaveNote) {
+                    btnSaveNote.classList.remove('hidden');
+                    btnInlineEditNote.classList.remove('hidden');
+                    if (noteInfoEl) noteInfoEl.classList.add('hidden');
+                } else {
+                    btnSaveNote.classList.add('hidden');
+                    btnInlineEditNote.classList.add('hidden');
+                    if (noteInfoEl) {
+                        noteInfoEl.textContent = 'Solo el atleta puede guardar su nota';
+                        noteInfoEl.classList.remove('hidden');
+                    }
+                }
+                btnInlineEditNote.onclick = () => {
+                    userNoteEl.readOnly = !canSaveNote ? true : false;
+                    userNoteEl.focus();
+                    try {
+                        const len = userNoteEl.value.length;
+                        userNoteEl.setSelectionRange(len, len);
+                    } catch(e) {}
+                    userNoteEl.style.borderColor = '#fdb931';
+                    setTimeout(() => { userNoteEl.style.borderColor = '#333'; }, 600);
+                };
+                userNoteEl.value = log.nota_usuario || '';
+                updateNoteCounterUI();
+            } else {
+                inputTitle.style.display = 'block';
+                inputTitle.previousElementSibling && (inputTitle.previousElementSibling.style.display = 'block');
+                inputContent.style.display = 'block';
+                inputContent.previousElementSibling && (inputContent.previousElementSibling.style.display = 'block');
+                routineProgress.style.display = 'none';
+                btnSaveNote.classList.add('hidden');
+                btnInlineEditNote.classList.add('hidden');
+                userNoteEl.value = '';
+                noteCounterEl.textContent = '0/250';
+                if (noteInfoEl) noteInfoEl.classList.add('hidden');
+            }
+        } else {
+            routineProgress.style.display = 'none';
+            btnSaveNote.classList.add('hidden');
+            btnInlineEditNote.classList.add('hidden');
+            userNoteEl.value = '';
+            noteCounterEl.textContent = '0/250';
+            if (noteInfoEl) noteInfoEl.classList.add('hidden');
+        }
+        
+        function updateNoteCounterUI() {
+            var len = userNoteEl.value.length || 0;
+            var max = 250;
+            if (len > max) {
+                userNoteEl.value = userNoteEl.value.slice(0, max);
+                len = max;
+            }
+            noteCounterEl.textContent = len + '/' + max;
+            noteCounterEl.classList.remove('ok','warn','limit');
+            if (len <= 80) {
+                noteCounterEl.classList.add('ok');
+            } else if (len <= 210) {
+                noteCounterEl.classList.add('warn');
+            } else {
+                noteCounterEl.classList.add('limit');
+            }
+        }
+        userNoteEl.oninput = updateNoteCounterUI;
+        userNoteEl.onfocus = function(){ userNoteEl.style.borderColor = '#fdb931'; };
+        userNoteEl.onblur = function(){ userNoteEl.style.borderColor = '#333'; };
+        updateNoteCounterUI();
+        
+        (function reorderMobileNote(){
+            var isMobile = (window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+            var routineProgressEl = document.getElementById('routineProgress');
+            var routineDetailEl = document.getElementById('routineDetail');
+            var formContainer = document.querySelector('.form-container');
+            var noteHintEl = document.querySelector('label.note-hint');
+            var noteHelperEl = document.getElementById('noteHelper');
+            var userNoteEl2 = document.getElementById('userNote');
+            var noteCounterEl2 = document.getElementById('noteCounter');
+            var noteInfoEl2 = document.getElementById('noteInfo');
+            if (!formContainer || !routineProgressEl || !noteHintEl || !noteHelperEl || !userNoteEl2 || !noteCounterEl2) return;
+            var block = document.getElementById('mobileNoteBlock');
+            if (!block) { block = document.createElement('div'); block.id = 'mobileNoteBlock'; }
+            if (isMobile) {
+                block.innerHTML = '';
+                block.appendChild(noteHintEl);
+                block.appendChild(noteHelperEl);
+                block.appendChild(userNoteEl2);
+                block.appendChild(noteCounterEl2);
+                if (noteInfoEl2) block.appendChild(noteInfoEl2);
+                formContainer.insertBefore(block, routineProgressEl);
+            } else {
+                block.innerHTML = '';
+                // Reinsert after routine detail (original order)
+                var afterNode = routineDetailEl.nextSibling;
+                if (afterNode) {
+                    routineDetailEl.parentNode.insertBefore(noteHintEl, afterNode);
+                    routineDetailEl.parentNode.insertBefore(noteHelperEl, afterNode);
+                    routineDetailEl.parentNode.insertBefore(userNoteEl2, afterNode);
+                    routineDetailEl.parentNode.insertBefore(noteCounterEl2, afterNode);
+                    if (noteInfoEl2) routineDetailEl.parentNode.insertBefore(noteInfoEl2, afterNode);
+                } else {
+                    routineDetailEl.parentNode.appendChild(noteHintEl);
+                    routineDetailEl.parentNode.appendChild(noteHelperEl);
+                    routineDetailEl.parentNode.appendChild(userNoteEl2);
+                    routineDetailEl.parentNode.appendChild(noteCounterEl2);
+                    if (noteInfoEl2) routineDetailEl.parentNode.appendChild(noteInfoEl2);
+                }
+            }
+        })();
+        
+        btnSaveNote.onclick = () => {
+            if (!canSaveNote) {
+                if (typeof showToast === 'function') showToast('Solo el atleta puede guardar su nota', 'error');
+                return;
+            }
+            const note = (userNoteEl.value || '').trim();
+            if (note.length === 0) {
+                if (typeof showToast === 'function') showToast('La nota no puede estar vacía', 'error');
+                return;
+            }
+            fetch('../../api_bitacora.php?action=note&user_id=' + TARGET_USER_ID, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.CSRF_TOKEN || '') },
+                credentials: 'include',
+                body: JSON.stringify({ id_log: log.id_log, nota: note })
+            })
+            .then(r => r.json())
+            .then(apiRes => {
+                if (apiRes && apiRes.success) {
+                    logs = Array.isArray(logs) ? logs.map(l => (String(l.id_log) === String(log.id_log) ? { ...l, nota_usuario: note } : l)) : logs;
+                    noteCounterEl.textContent = note.length + '/250';
+                    if (typeof showToast === 'function') showToast('Nota guardada');
+                    try { renderList(); } catch(e) {}
+                } else {
+                    if (typeof showToast === 'function') showToast((apiRes && apiRes.error) || 'Error al guardar nota', 'error');
+                }
+            })
+            .catch(() => {
+                if (typeof showToast === 'function') showToast('Error de conexión', 'error');
+            });
+        };
+        
+        const btnDelete = document.getElementById('btnDelete');
+        if (isEdit && currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach')) {
+            btnDelete.classList.remove('hidden');
+            btnDelete.onclick = () => deleteLog(log.id_log);
+        } else {
+            btnDelete.classList.add('hidden');
+        }
+        
+        // Render routine detail if linked
+        const routineDetail = document.getElementById('routineDetail');
+        const routineBody = document.getElementById('routineDetailBody');
+        routineBody.innerHTML = '';
+        routineDetail.classList.add('hidden');
+        if (isEdit && log && log.id_rutina) {
+            let url = '../../api_rutinas.php?user_id=' + TARGET_USER_ID;
+            fetch(url, { credentials: 'include' })
+                .then(r => r.json())
+                .then(res => {
+                    const list = res.data || [];
+                    const found = list.find(rt => String(rt.id_rutina) === String(log.id_rutina));
+                    if (found && found.contenido) {
+                        const content = typeof found.contenido === 'string' ? JSON.parse(found.contenido) : found.contenido;
+                        if (Array.isArray(content)) {
+                            const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+                            content.forEach(ex => {
+                                const repsText = ex.repeticiones || ex.reps || '';
+                                const descansoText = ex.descanso || '';
+                                const pesoPlan = ex.peso || ex.peso_plan || ex.pesoPlan || ex.weight || '';
+                                const rpePlan = ex.rpe || ex.rpe_plan || '';
+                                const musculoText = ex.musculo || '';
+                                const isCompleted = !!ex.completed;
+                                const completedIcon = isCompleted ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '';
+                                const notesText = ex.notas || ex.nota || '';
+                                if (isMobile) {
+                                    const tr = document.createElement('tr');
+                                    tr.innerHTML = `
+                                        <td colspan="7" style="padding:0; border:none;">
+                                            <div class="mobile-exercise">
+                                                <div class="mobile-exercise-header">
+                                                    <span>${escapeHtml(ex.ejercicio || '')} ${isCompleted ? '<span style="color:#10b981; margin-left:8px;">✓</span>' : ''}</span>
+                                                    ${ex.tech_slug ? '<span style="font-size:14px; color:#fdb931;">▶</span>' : ''}
+                                                </div>
+                                                <div class="mobile-row">
+                                                    <div class="mobile-label">SERIES</div>
+                                                    <div class="mobile-value">${escapeHtml(ex.series || '')}</div>
+                                                </div>
+                                                <div class="mobile-row">
+                                                    <div class="mobile-label">REPS</div>
+                                                    <div class="mobile-value">${escapeHtml(repsText)}</div>
+                                                </div>
+                                                <div class="mobile-row">
+                                                    <div class="mobile-label">PESO</div>
+                                                    <div class="mobile-value">${escapeHtml(pesoPlan || '')} <span style="color:#666; font-size:12px; font-weight:400; margin-left:4px;">KG</span></div>
+                                                </div>
+                                                <div class="mobile-row">
+                                                    <div class="mobile-label">DESCANSO</div>
+                                                    <div class="mobile-value">${escapeHtml(descansoText)}</div>
+                                                </div>
+                                                <div class="mobile-row">
+                                                    <div class="mobile-label">RPE</div>
+                                                    <div class="mobile-value">${escapeHtml(rpePlan)}</div>
+                                                </div>
+                                                ${notesText ? `<div style="color:#888; font-size:12px; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.05);">${escapeHtml(notesText)}</div>` : ``}
+                                            </div>
+                                        </td>
+                                    `;
+                                    routineBody.appendChild(tr);
+                                } else {
+                                    const tr = document.createElement('tr');
+                                    tr.innerHTML = `
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(musculoText)}</td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">
+                                            ${escapeHtml(ex.ejercicio || '')}
+                                            ${notesText ? `<div style="color:#888; font-size:12px; margin-top:4px;">${escapeHtml(notesText)}</div>` : ``}
+                                        </td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(ex.series || '')}</td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(repsText)}</td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(pesoPlan)} <span style="color:#666; font-size:12px;">KG</span></td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(descansoText)}</td>
+                                        <td style="padding:10px; border-bottom:1px solid #222; color:#ddd;">${escapeHtml(rpePlan)}</td>
+                                    `;
+                                    routineBody.appendChild(tr);
+                                }
+                            });
+                            routineDetail.classList.remove('hidden');
+                        }
+                    }
+                });
+        }
+        showView('form');
+    };
+    
+    function openNoteEditor(log) {
+        const canEdit = currentUser && currentUser.role === 'user' && String(log.id_usuario || '') === String(currentUser.id || '');
+        const initial = log.nota_usuario || '';
+        if (!canEdit) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Nota',
+                    text: initial || 'Sin nota',
+                    icon: 'info',
+                    background: '#111',
+                    color: '#fff',
+                    confirmButtonColor: '#fdb931'
+                });
+            }
+            return;
+        }
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'Editar nota',
+                input: 'textarea',
+                inputValue: initial,
+                inputAttributes: { maxlength: '250' },
+                showCancelButton: true,
+                confirmButtonText: 'Guardar',
+                cancelButtonText: 'Cancelar',
+                background: '#111',
+                color: '#fff',
+                confirmButtonColor: '#fdb931',
+                preConfirm: (value) => {
+                    const v = (value || '').trim();
+                    if (v.length === 0) {
+                        Swal.showValidationMessage('La nota no puede estar vacía');
+                        return false;
+                    }
+                    if (v.length > 250) {
+                        Swal.showValidationMessage('Máximo 250 caracteres');
+                        return false;
+                    }
+                    return v;
+                }
+            }).then((res) => {
+                if (res.isConfirmed) {
+                    const note = res.value;
+                    fetch('../../api_bitacora.php?action=note&user_id=' + TARGET_USER_ID, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.CSRF_TOKEN || '') },
+                        credentials: 'include',
+                        body: JSON.stringify({ id_log: log.id_log, nota: note })
+                    })
+                    .then(r => r.json())
+                    .then(apiRes => {
+                        if (apiRes.success) {
+                            logs = Array.isArray(logs) ? logs.map(l => (String(l.id_log) === String(log.id_log) ? { ...l, nota_usuario: note } : l)) : logs;
+                            if (document.getElementById('userNote')) {
+                                document.getElementById('userNote').value = note;
+                                const nc = document.getElementById('noteCounter');
+                                if (nc) nc.textContent = note.length + '/250';
+                            }
+                            renderList();
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Nota actualizada!',
+                                background: '#111',
+                                color: '#fff',
+                                confirmButtonColor: '#fdb931'
+                            });
+                        } else {
+                            if (typeof showToast === 'function') showToast(apiRes.error || 'Error al guardar nota', 'error');
+                        }
+                    });
+                }
+            });
+        }
+    }
+    
+    // Delete
+    function deleteLog(id, btnEl = null) {
+        Swal.fire({
+            title: '¿ELIMINAR ENTRADA?',
+            text: "No podrás revertir esta acción.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'SÍ, ELIMINAR',
+            cancelButtonText: 'CANCELAR',
+            background: '#111',
+            color: '#fff',
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: 'transparent'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`../../api_bitacora.php?action=delete&id=${id}&user_id=${TARGET_USER_ID}`, { method: 'DELETE', credentials: 'include', headers: { 'X-CSRF-Token': (window.CSRF_TOKEN || '') } })
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.success) {
+                            showToast('Eliminado correctamente');
+                            const idStr = String(id);
+                            logs = Array.isArray(logs) ? logs.filter(l => String(l.id_log) !== idStr) : [];
+                            if (btnEl && typeof btnEl.closest === 'function') {
+                                const rowCard = btnEl.closest('.log-card');
+                                if (rowCard) {
+                                    rowCard.remove();
+                                } else {
+                                    renderList();
+                                }
+                            } else {
+                                renderList();
+                            }
+                            selectedLogIds.delete(idStr);
+                            updateBulkActions();
+                            setTimeout(() => { try { loadLogs(); } catch(e) {} }, 300);
+                            showView('list');
+                        } else {
+                            showToast(res.error || 'Error al eliminar', 'error');
+                        }
+                    });
+            }
+        });
+    }
+
+    if (btnBulkDelete) {
+        btnBulkDelete.onclick = (e) => {
+            e.preventDefault();
+            bulkDeleteLogs();
+        };
+    }
+    const btnSelectAll = document.getElementById('btnSelectAll');
+    const btnClearSelection = document.getElementById('btnClearSelection');
+    if (btnSelectAll) {
+        btnSelectAll.onclick = function() {
+            selectedLogIds = new Set(Array.isArray(logs) ? logs.map(l => String(l.id_log)) : []);
+            renderList();
+            updateBulkActions();
+        };
+    }
+    if (btnClearSelection) {
+        btnClearSelection.onclick = function() {
+            selectedLogIds = new Set();
+            renderList();
+            updateBulkActions();
+        };
+    }
+
+    function bulkDeleteLogs() {
+        if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'coach')) return;
+        const ids = Array.from(selectedLogIds);
+        if (ids.length === 0) return;
+        const runBulk = () => {
+            if (btnBulkDelete) {
+                btnBulkDelete.disabled = true;
+                btnBulkDelete.textContent = 'Eliminando ' + ids.length + ' entradas...';
+            }
+            fetch('../../api_bitacora.php?action=bulk_delete&user_id=' + TARGET_USER_ID, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.CSRF_TOKEN || '') },
+                credentials: 'include',
+                body: JSON.stringify({ ids })
+            })
+            .then(r => r.json())
+            .then(res => {
+                const deletedIds = (res.deleted || []).map(x => String(x));
+                const failedIds = (res.failed || []).map(x => String(x));
+                if (deletedIds.length > 0) {
+                    logs = Array.isArray(logs) ? logs.filter(l => !deletedIds.includes(String(l.id_log))) : logs;
+                }
+                selectedLogIds = new Set(failedIds);
+                renderList();
+                updateBulkActions();
+                const msg = 'Eliminadas ' + (res.deleted_count || deletedIds.length) + ' · Fallidas ' + (res.failed_count || failedIds.length);
+                showToast(msg);
+                if (btnBulkDelete) {
+                    btnBulkDelete.textContent = 'Eliminar seleccionadas';
+                    btnBulkDelete.disabled = failedIds.length === 0;
+                }
+                loadLogs();
+            })
+            .catch(() => {
+                showToast('Error al eliminar seleccionadas', 'error');
+                if (btnBulkDelete) {
+                    btnBulkDelete.textContent = 'Eliminar seleccionadas';
+                    btnBulkDelete.disabled = false;
+                }
+            });
+        };
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: '¿Eliminar seleccionadas?',
+                text: 'Se eliminarán ' + ids.length + ' entradas de la bitácora.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'SÍ, ELIMINAR',
+                cancelButtonText: 'CANCELAR',
+                background: '#111',
+                color: '#fff',
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: 'transparent',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) runBulk();
+            });
+        } else {
+            if (confirm('¿Eliminar ' + ids.length + ' entradas seleccionadas?')) {
+                runBulk();
+            }
+        }
+    }
+
+});
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+</body>
+</html>

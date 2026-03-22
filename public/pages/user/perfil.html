@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.3">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+    <style>
+        .profile-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            background:
+                radial-gradient(1200px 400px at 50% 0%, rgba(253,185,49,0.06), transparent 60%),
+                #000;
+        }
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #222;
+            position: relative;
+        }
+        .profile-header::before{
+            content:'';
+            position:absolute;
+            left:0; right:0; bottom:-1px;
+            height:1px;
+            background:#111;
+            z-index:1;
+        }
+        .profile-header::after{
+            content:'';
+            position:absolute;
+            left:0; bottom:-3px;
+            width: clamp(150px, 36vw, 360px); height:6px;
+            background: linear-gradient(90deg, #fdb931 0%, #ffe08a 60%, rgba(253,185,49,0) 100%);
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 35%);
+            border-radius: 2px;
+            box-shadow: 0 2px 14px rgba(253,185,49,0.15);
+            z-index:2;
+        }
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anton', sans-serif;
+            font-size: 32px;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
+            border: 2px solid #222;
+        }
+        .user-info h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            color: white;
+            text-transform: uppercase;
+        }
+        .user-email {
+            color: #888;
+            font-size: 14px;
+        }
+        .user-role {
+            color: #fdb931;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #888;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .section-title::after{ display:none; content:none; }
+        .section-title::before{ display:none; content:none; }
+        .card {
+            background: linear-gradient(180deg, #121212 0%, #0f0f0f 100%);
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 26px rgba(0,0,0,.35);
+        }
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #0f0f0f;
+            border: 1px solid #1e1e1e;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .benefit-item svg { flex: 0 0 auto; }
+        .benefit-text { line-height: 1.15; }
+        .benefit-title {
+            color:#fff;
+            font-family:'Anton',sans-serif;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            font-size:13px;
+        }
+        .benefit-sub {
+            color:#9a9a9a;
+            font-family:'Inter',sans-serif;
+            font-size:12px;
+            margin-top:4px;
+        }
+        .plan-cta-row {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .plan-thumbs {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .plan-thumb {
+            position: relative;
+            background: linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: #ddd;
+            display: block;
+            transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+            min-height: 150px;
+        }
+        .plan-thumb::before{
+            content:'';
+            position:absolute;
+            top:0; left:0; right:0;
+            height:4px;
+            border-top-left-radius:12px;
+            border-top-right-radius:12px;
+        }
+        .plan-thumb.thumb-blue::before { background: linear-gradient(90deg, #2f6fff, rgba(47,111,255,0.4)); }
+        .plan-thumb.thumb-gold::before { background: linear-gradient(90deg, #fdb931, rgba(253,185,49,0.4)); }
+        .plan-thumb:hover { transform: translateY(-2px); border-color:#2a2a2a; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+        .thumb-kicker { font-family:'Anton',sans-serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#9a9a9a; }
+        .thumb-title { font-family:'Anton',sans-serif; letter-spacing:1px; text-transform:uppercase; font-size:20px; margin-top:6px; }
+        .thumb-sub { font-family:'Inter',sans-serif; font-size:13px; color:#b3b3b3; margin-top:8px; }
+        .thumb-features { margin-top:10px; padding:0; list-style:none; display:grid; row-gap:6px; }
+        .thumb-features li { position:relative; padding-left:16px; font-family:'Inter',sans-serif; font-size:12px; color:#a8a8a8; }
+        .thumb-features li::before { content:''; position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:50%; }
+        .plan-thumb.thumb-blue .thumb-title { color:#2f6fff; text-shadow:0 0 8px rgba(47,111,255,.15); }
+        .plan-thumb.thumb-gold .thumb-title { color:#fdb931; text-shadow:0 0 8px rgba(253,185,49,.18); }
+        .plan-thumb.thumb-blue .thumb-features li::before { background:#2f6fff; }
+        .plan-thumb.thumb-gold .thumb-features li::before { background:#fdb931; }
+        .thumb-cta { font-family:'Anton',sans-serif; font-size:11px; color:#fdb931; margin-top:10px; letter-spacing:.6px; }
+        .thumb-ribbon {
+            position:absolute; top:10px; right:-6px;
+            background: linear-gradient(180deg, #2f6fff, #1e54d9);
+            color:#fff; font-family:'Anton',sans-serif; font-size:10px;
+            padding:2px 8px; transform: rotate(15deg);
+            border-radius: 2px;
+        }
+        @media (max-width: 768px) {
+            .benefits-list { grid-template-columns: 1fr; }
+            .plan-thumbs { grid-template-columns: 1fr; }
+        }
+        .plan-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--white);
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .plan-meta {
+            color: var(--gray);
+            font-size: 13px;
+        }
+        .status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Anton', sans-serif;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+        }
+        .status-badge.inactive {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .btn-logout {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Anton', sans-serif;
+        }
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+            box-shadow: 0 8px 20px rgba(239,68,68,.25);
+        }
+        .btn-admin {
+            background: linear-gradient(180deg, #fdb931 0%, #e3a92a 100%);
+            color: #000;
+            border: 1px solid #d39b22;
+            padding: 18px 26px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+            text-decoration: none;
+            display: block;
+            font-family: 'Anton', sans-serif;
+            clip-path: polygon(2.5% 0, 100% 0, 100% 100%, 0% 100%, 0% 12%);
+            box-shadow: 0 10px 24px rgba(253,185,49,0.22), inset 0 -2px 0 rgba(0,0,0,0.15);
+        }
+        .btn-admin:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.02);
+            background: linear-gradient(180deg, #ffbf3d 0%, #e8ad2c 100%);
+            border-color: #bf8b1a;
+            box-shadow: 0 14px 30px rgba(253,185,49,0.28), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+        .btn-admin:active {
+            transform: translateY(0);
+            filter: brightness(0.98);
+            box-shadow: 0 6px 18px rgba(253,185,49,0.2), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .btn-admin:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(253,185,49,0.3), 0 10px 24px rgba(253,185,49,0.22);
+        }
+        .btn-primary {
+            background: linear-gradient(180deg, #fdb931 0%, #e3a92a 100%);
+            color: black;
+            border: 1px solid #bf8b1a;
+            padding: 12px 22px;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 20%);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(253,185,49,.2);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #ffbf3d 0%, #e8ad2c 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(253,185,49,.28);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        .hidden { display: none; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-item {
+            background: linear-gradient(180deg, #121212 0%, #0f0f0f 100%);
+            border: 1px solid #222;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,.3);
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+        .stat-item:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.4); border-color:#2b2b2b; }
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            display: block;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+        }
+        .stat-value.status-activo {
+            color: #10b981;
+        }
+        .stat-value.status-inactivo {
+            color: #fbbf24;
+        }
+        .stat-value.status-banned {
+            color: #ef4444;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            display: block;
+            font-family: 'Inter', sans-serif;
+        }
+        .activity-card {
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .activity-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        @media (min-width: 768px) {
+            .activity-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .activity-item {
+            position: relative;
+            background: linear-gradient(180deg, #0f0f0f 0%, #0c0c0c 100%);
+            border: 1px solid #222;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.28);
+            overflow: hidden;
+            transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        .activity-item::before{
+            content:'';
+            position:absolute;
+            top:0; left:0; right:0;
+            height:3px;
+            border-radius:12px 12px 0 0;
+            background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.16) 100%);
+            opacity:.35;
+        }
+        .activity-item.routine::before { opacity:.45; }
+        .activity-item.weight::before { opacity:.9; }
+        .activity-item.log::before { opacity:.5; }
+        .activity-item:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0,0,0,.38); border-color:#2b2b2b; }
+        .activity-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+        .activity-icon {
+            width: 32px; height: 32px;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            display:flex; align-items:center; justify-content:center;
+            background: linear-gradient(180deg, #101010 0%, #0c0c0c 100%);
+            color:#fff;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+        }
+        .activity-item.weight .activity-icon { color:#fff; }
+        .activity-label {
+            font-family: 'Anton', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 0;
+        }
+        .activity-value {
+            font-family: 'Anton', sans-serif;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+        .activity-value.activity-weight-value {
+            font-size: 20px;
+            color: #fff;
+        }
+        .activity-meta {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+        }
+        .space-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            background: radial-gradient(700px 200px at 12% -45%, rgba(253,185,49,.10), transparent 60%), linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+            border: 1px solid #262626;
+            position: relative;
+            overflow: hidden;
+            transition: transform .18s ease, box-shadow .25s ease, border-color .2s ease, background .25s ease;
+        }
+        .space-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            border-radius: 14px 0 0 14px;
+            background: linear-gradient(180deg, #fdb931, rgba(253,185,49,0.35));
+        }
+        .space-card::after {
+            content: '';
+            position: absolute;
+            right: -120px; top: -80px;
+            width: 240px; height: 160px;
+            background: radial-gradient(closest-side, rgba(253,185,49,.08), transparent 70%);
+            pointer-events: none;
+        }
+        .space-card:hover {
+            transform: translateY(-2px);
+            border-color: #2b2b2b;
+            box-shadow: 0 14px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.04) inset;
+        }
+        .space-left { display: flex; align-items: center; gap: 16px; }
+        .space-icon {
+            width: 64px;
+            height: 64px;
+            background: radial-gradient(60% 80% at 30% 30%, rgba(253,185,49,.22), rgba(253,185,49,0.04) 60%), linear-gradient(180deg, #0f0f0f 0%, #0b0b0b 100%);
+            border: 1px solid #242424;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 8px 18px rgba(0,0,0,.35);
+        }
+        .space-title {
+            color: #fff;
+            font-family: 'Anton', sans-serif;
+            font-size: 19px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .space-sub {
+            color: #b5b5b5;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 4px;
+        }
+        .space-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #2a2a2a;
+            background: linear-gradient(180deg, #111 0%, #0c0c0c 100%);
+            color: #777;
+            transition: all .2s ease;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+        }
+        .space-card:hover .space-arrow {
+            border-color: #fdb931;
+            color: #fdb931;
+            box-shadow: 0 0 0 4px rgba(253,185,49,.12);
+        }
+        @media (max-width: 768px) {
+            .profile-page { padding-top: 170px; }
+            .profile-header { flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+            .avatar-circle { width: 64px; height: 64px; font-size: 26px; }
+            .user-info h1 { font-size: 28px; line-height: 1.1; word-break: break-word; overflow-wrap: anywhere; }
+            .user-email { font-size: 13px; }
+            .user-role { font-size: 12px; }
+            .card { border-radius: 8px; }
+            .btn-admin { border-radius: 8px; }
+            .space-icon { width: 56px; height: 56px; }
+            .space-arrow { width: 36px; height: 36px; }
+        }
+    </style>
+    </head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="perfil.html" class="active">Mi Perfil</a>
+        </div>
+    </nav>
+    </header>
+
+<main class="profile-page">
+    <div class="profile-container">
+        
+        <div id="loading" class="loading">Cargando perfil...</div>
+
+        <div id="profileContent" class="hidden">
+            <div class="profile-header">
+                <div class="avatar-circle" id="userInitials"></div>
+                <div class="user-info">
+                    <h1 id="userName"></h1>
+                    <div class="user-email" id="userEmail"></div>
+                    <div class="user-role" id="userRole"></div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value" id="memberSince">-</span>
+                    <span class="stat-label">Miembro desde</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="accountStatus">-</span>
+                    <span class="stat-label">Estado de cuenta</span>
+                </div>
+            </div>
+
+            <div class="section-title" id="subscriptionTitle">Tu Suscripción</div>
+            <div class="card">
+                <div id="activePlan" class="hidden">
+                    <div class="plan-status">
+                        <div>
+                            <div class="plan-name" id="planName"></div>
+                            <div class="plan-meta" id="planExpiry"></div>
+                        </div>
+                        <span class="status-badge">ACTIVA</span>
+                    </div>
+                </div>
+                <div id="noPlan" class="hidden">
+                    <div class="plan-status">
+                        <div>
+                            <div class="plan-name">Sin Plan Activo</div>
+                            <div class="plan-meta" id="planMetaNoPlan">Desbloquea tu potencial hoy.</div>
+                        </div>
+                        <span class="status-badge inactive">INACTIVO</span>
+                    </div>
+                    <div class="plan-thumbs">
+                        <a href="niveles-detalle.html?plan=avanzado" class="plan-thumb thumb-blue">
+                            <span class="thumb-ribbon">RECOMENDADO</span>
+                            <div class="thumb-kicker">Código avanzado</div>
+                            <div class="thumb-title">Código Avanzado</div>
+                            <div class="thumb-sub">Optimización total y seguimiento profesional</div>
+                            <ul class="thumb-features">
+                                <li>Seguimiento profesional</li>
+                                <li>Rutinas personalizadas</li>
+                            </ul>
+                            <div class="thumb-cta">Conócelo →</div>
+                        </a>
+                        <a href="niveles-detalle.html?plan=maestro" class="plan-thumb thumb-gold">
+                            <div class="thumb-kicker">Código maestro</div>
+                            <div class="thumb-title">Código Maestro</div>
+                            <div class="thumb-sub">Acompañamiento directo y perfección técnica</div>
+                            <ul class="thumb-features">
+                                <li>Incluye todo lo anterior</li>
+                                <li>Coaching directo</li>
+                            </ul>
+                            <div class="thumb-cta">Explorar →</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="userSpaceSection">
+                <div class="section-title">Tu Espacio</div>
+                <a href="espacio.html" class="card space-card">
+                    <div class="space-left">
+                        <div class="space-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                <defs>
+                                    <linearGradient id="goldGradSpace" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#fdb931"/>
+                                        <stop offset="1" stop-color="#b8891d"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="4" width="16" height="16" rx="3" stroke="url(#goldGradSpace)" stroke-width="2"/>
+                                <path d="M8 9h8M8 13h6M8 17h4" stroke="url(#goldGradSpace)" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="space-title">Acceder a tu Espacio</div>
+                            <div class="space-sub">Tu panel personal de entrenamiento</div>
+                        </div>
+                    </div>
+                    <div class="space-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </div>
+                </a>
+            </div>
+
+            <div id="activitySection" class="hidden">
+                <div class="section-title">Resumen de tu actividad</div>
+                <div class="card activity-card">
+                    <div class="activity-grid">
+                        <a href="rutinas.html" class="activity-item routine">
+                            <div class="activity-head">
+                                <div class="activity-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                        <line x1="3" y1="8" x2="21" y2="8"/>
+                                        <path d="M9 12l2 2l4-4"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-label">Última rutina</div>
+                            </div>
+                            <div class="activity-value" id="activityRoutineMain"></div>
+                            <div class="activity-meta" id="activityRoutineMeta"></div>
+                        </a>
+                        <a href="proceso.html" class="activity-item weight">
+                            <div class="activity-head">
+                                <div class="activity-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="9" width="2" height="6" rx="1"/>
+                                        <rect x="6" y="8" width="2" height="8" rx="1"/>
+                                        <rect x="16" y="8" width="2" height="8" rx="1"/>
+                                        <rect x="20" y="9" width="2" height="6" rx="1"/>
+                                        <line x1="4" y1="12" x2="20" y2="12"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-label">Último peso</div>
+                            </div>
+                            <div class="activity-value activity-weight-value" id="activityWeightMain"></div>
+                            <div class="activity-meta" id="activityWeightMeta"></div>
+                        </a>
+                        <a href="logros.html" class="activity-item log">
+                            <div class="activity-head">
+                                <div class="activity-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M7 21h10l1-7H6l1 7z"/>
+                                        <path d="M12 14V3"/>
+                                        <path d="M8 6h8"/>
+                                        <path d="M5 4h14"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-label">Último logro</div>
+                            </div>
+                            <div class="activity-value" id="achievementMain"></div>
+                            <div class="activity-meta" id="achievementMeta"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminSection" class="hidden">
+                <div class="section-title" style="color: #FDB931;">Administración</div>
+                <a href="../../admin_db.php" class="btn-admin" id="btnAdminPanel">
+                    ACCEDER AL PANEL DE CONTROL
+                </a>
+                <a href="../../admin_db.php?view=adminmgmt" class="btn-admin" id="btnAdminMgmt">
+                    GESTIÓN ADMINISTRATIVA
+                </a>
+            </div>
+            <div id="coachNotice" class="card hidden" style="margin-top:16px; color:#fff;">
+                Tu cuenta COACH está activa, pero aún no tiene permisos asignados.
+            </div>
+
+            <div class="section-title">Cuenta</div>
+            <button id="logoutBtn" class="btn-logout">CERRAR SESIÓN</button>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <span>•</span>
+        <a href="/privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="/suscripciones.html">Política de Suscripciones</a>
+        <span>•</span>
+        <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+    </p>
+</footer>
+
+<script>
+let CURRENT_VIEW = null;
+function setView(viewName) {
+    forceCloseAll();
+    CURRENT_VIEW = viewName;
+    console.log('[perfil] set to ' + viewName);
+    if (viewName === 'loading') {
+        var l = document.getElementById('loading');
+        if (l) l.classList.remove('hidden');
+    }
+    if (viewName === 'profile') {
+        var p = document.getElementById('profileContent');
+        if (p) p.classList.remove('hidden');
+    }
+}
+function forceCloseAll() {
+    try { console.log('[perfil] force close all'); } catch (e) {}
+    var l = document.getElementById('loading');
+    if (l) l.classList.add('hidden');
+    var p = document.getElementById('profileContent');
+    if (p) p.classList.add('hidden');
+    document.body.style.overflow = '';
+    document.body.classList.remove('modal-open', 'overflow-hidden');
+    CURRENT_VIEW = null;
+}
+function hasRole(user, roles) {
+    var r = (user && user.role ? String(user.role) : '').toUpperCase();
+    return Array.isArray(roles) && roles.indexOf(r) !== -1;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    forceCloseAll();
+    setView('loading');
+    fetch('../../me.php')
+        .then(function(r) { 
+            if (r.status === 401) {
+                window.location.href = 'login.html';
+                throw new Error('Unauthorized');
+            }
+            return r.json(); 
+        })
+        .then(function(data) {
+            if (!data.authenticated) return;
+
+            var u = data.user;
+            var s = data.subscription;
+            var activity = data.activity || {};
+
+            document.getElementById('userName').textContent = u.name;
+            document.getElementById('userEmail').textContent = u.email;
+            document.getElementById('userInitials').textContent = u.initials;
+            document.getElementById('memberSince').textContent = new Date(u.joined_at).toLocaleDateString();
+
+            var roleLabel = '';
+            if (u.role === 'admin') {
+                roleLabel = 'Administrador';
+            } else if (u.role === 'coach') {
+                roleLabel = 'Coach';
+            } else if (u.role === 'user') {
+                roleLabel = 'Usuario';
+            }
+            if (roleLabel) {
+                var roleEl = document.getElementById('userRole');
+                if (roleEl) {
+                    roleEl.textContent = roleLabel;
+                }
+            }
+
+            // Estado de cuenta se determina por acceso real, no solo por 'estado' en DB
+
+            if (hasRole(u, ['ADMIN','COACH'])) {
+                (function(){
+                    var statusEl = document.getElementById('accountStatus');
+                    if (statusEl) {
+                        statusEl.classList.remove('status-inactivo','status-banned');
+                        statusEl.textContent = 'Activo';
+                        statusEl.classList.add('status-activo');
+                    }
+                })();
+                var subTitle = document.getElementById('subscriptionTitle');
+                if (subTitle) {
+                    subTitle.classList.add('hidden');
+                    var subCard = subTitle.nextElementSibling;
+                    if (subCard && subCard.classList.contains('card')) {
+                        subCard.classList.add('hidden');
+                    }
+                }
+                var userSpaceSection = document.getElementById('userSpaceSection');
+                if (userSpaceSection) {
+                    userSpaceSection.classList.add('hidden');
+                }
+                var adminSection = document.getElementById('adminSection');
+                if (adminSection) {
+                    if (hasRole(u, ['ADMIN','COACH'])) {
+                        adminSection.classList.remove('hidden');
+                        var btnAdminMgmt = document.getElementById('btnAdminMgmt');
+                        if (btnAdminMgmt && !hasRole(u, ['ADMIN'])) {
+                            btnAdminMgmt.classList.add('hidden');
+                        }
+                    } else {
+                        adminSection.classList.add('hidden');
+                        var cn = document.getElementById('coachNotice');
+                        if (cn && hasRole(u, ['COACH'])) cn.classList.remove('hidden');
+                    }
+                }
+            } else {
+                var ak = String(u.access_key_status || (data.access_key_status || 'pending'));
+                var ustatus = String(u.user_status || (data.user_status || ''));
+                var allowAccess = !!(s && s.active) || (ak === 'active') || (ustatus === 'active') || !!data.access_granted;
+                (function(){
+                    var statusEl = document.getElementById('accountStatus');
+                    if (!statusEl) return;
+                    statusEl.classList.remove('status-activo','status-inactivo','status-banned');
+                    var lbl = allowAccess ? 'Activo' : 'Inactivo';
+                    statusEl.textContent = lbl;
+                    statusEl.classList.add(allowAccess ? 'status-activo' : 'status-inactivo');
+                })();
+                if (s.active) {
+                    document.getElementById('activePlan').classList.remove('hidden');
+                    document.getElementById('planName').textContent = s.plan;
+                    var endDate = new Date(s.ends_at);
+                    var date = endDate.toLocaleDateString();
+                    var daysLeft = Math.max(0, Math.ceil((endDate - new Date()) / 86400000));
+                    var extra = daysLeft > 0 ? (' · ' + daysLeft + ' días restantes') : ' · Hoy';
+                    document.getElementById('planExpiry').textContent = 'Renueva el: ' + date + extra;
+                } else {
+                    document.getElementById('noPlan').classList.remove('hidden');
+                    var metaNoPlan = document.getElementById('planMetaNoPlan');
+                    if (metaNoPlan) {
+                        metaNoPlan.textContent = allowAccess 
+                          ? 'Tienes acceso básico. Activa un plan para funciones avanzadas.'
+                          : 'Activa un plan para desbloquear tu espacio y contenido.';
+                    }
+                }
+                var activitySection = document.getElementById('activitySection');
+                if (activitySection && allowAccess) {
+                    var routineMain = document.getElementById('activityRoutineMain');
+                    var routineMeta = document.getElementById('activityRoutineMeta');
+                    var weightMain = document.getElementById('activityWeightMain');
+                    var weightMeta = document.getElementById('activityWeightMeta');
+                    var achMain = document.getElementById('achievementMain');
+                    var achMeta = document.getElementById('achievementMeta');
+                    if (activity.last_routine) {
+                        var rDate = new Date(activity.last_routine.date).toLocaleDateString();
+                        routineMain.textContent = activity.last_routine.name;
+                        routineMeta.textContent = 'Asignada el ' + rDate;
+                    } else {
+                        routineMain.textContent = 'Sin rutinas asignadas';
+                        routineMeta.textContent = 'Tu entrenador las verá aquí cuando las cree.';
+                    }
+                    if (activity.last_weight) {
+                        var wDate = new Date(activity.last_weight.date).toLocaleDateString();
+                        var value = activity.last_weight.value;
+                        var unit = activity.last_weight.unit || 'kg';
+                        weightMain.textContent = value + ' ' + unit;
+                        weightMeta.textContent = 'Registrado el ' + wDate;
+                    } else {
+                        weightMain.textContent = 'Sin registros';
+                        weightMeta.textContent = 'Registra tu peso en Proceso.';
+                    }
+                    (function(){
+                        if (achMain && achMeta) {
+                            fetch('../../api/logros_usuario.php?last=1&exclude_meta=1', { credentials: 'include' })
+                                .then(function(r){ return r.ok ? r.json() : null; })
+                                .then(function(d){
+                                    if (!d) return;
+                                    var item = null;
+                                    if (Array.isArray(d) && d.length) item = d[0];
+                                    else if (d && typeof d === 'object') item = d.achievement || d.data || d;
+                                    var title = item && (item.title || item.name);
+                                    var ts = item && (item.unlocked_at || item.date || item.created_at);
+                                    achMain.textContent = title ? String(title) : 'Sin logros aún';
+                                    achMeta.textContent = ts ? ('Desbloqueado el ' + new Date(ts).toLocaleDateString()) : 'Explora retos y desbloquea logros';
+                                })
+                                .catch(function(){ 
+                                    achMain.textContent = 'Sin logros aún';
+                                    achMeta.textContent = 'Explora retos y desbloquea logros';
+                                });
+                        }
+                    })();
+                    activitySection.classList.remove('hidden');
+                } else if (activitySection) {
+                    activitySection.classList.add('hidden');
+                }
+                var userSpaceSection2 = document.getElementById('userSpaceSection');
+                if (userSpaceSection2 && !allowAccess) userSpaceSection2.classList.add('hidden');
+            }
+
+            setView('profile');
+        })
+        .catch(function(e) {
+            console.error(e);
+        });
+
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        try {
+            localStorage.removeItem('achievementsState');
+            localStorage.removeItem('achiev.viewedTechniques');
+            localStorage.removeItem('achiev.completedRoutineIds');
+            localStorage.removeItem('achiev.lastCompletedDate');
+        } catch(e) {}
+        if (window.AchievementEngine) {
+            delete window.AchievementEngine;
+        }
+        fetch('../../logout.php')
+            .then(function(r) { return r.json(); })
+            .then(function() {
+                window.location.href = 'login.html';
+            })
+            .catch(function() {
+                window.location.href = 'login.html';
+            });
+    });
+}); 
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Niveles a detalle | The Hidden Code</title>
+    <!-- ICONO DE LA PÁGINA: coloca tu archivo aquí -->
+    <!-- Reemplaza ruta/a/favicon.ico si usas .ico -->
+    <link rel="icon" href="icono.png" sizes="any">
+    <!-- Reemplaza ruta/a/icon.svg si usas SVG -->
+    <link rel="icon" type="image/png" href="icono.png">
+    <!-- Reemplaza ruta/a/apple-touch-icon.png para iOS -->
+    <link rel="icon" href="icono.png">
+    <link rel="stylesheet" href="public/assets/css/estilos.css?v=11.3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script>window.location.replace('public/pages/user/niveles-detalle.html' + window.location.hash);</script>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html" id="navLogin">Iniciar sesión</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="block-hero">
+        <div class="container text-center">
+            <h1>NIVELES A DETALLE</h1>
+            <p class="quote"><em>Elige el código que se alinea con tu disciplina.</em></p>
+        </div>
+    </section>
+
+    <section class="block-niveles">
+        <nav class="niveles-indice container">
+            <a href="#iniciacion">Código Iniciación</a>
+            <a href="#avanzado">Código Avanzado</a>
+            <a href="#maestro">Código Maestro</a>
+        </nav>
+        <div class="niveles-container">
+            <article id="iniciacion" class="nivel-card iniciacion">
+                <div class="nivel-content">
+                    <div class="nivel-accent iniciacion"></div>
+                    <span class="nivel-badge">CÓDIGO INICIACIÓN</span>
+                    <h3>CÓDIGO INICIACIÓN</h3>
+                    <p>Construye técnica y constancia. La base para una evolución sostenida.</p>
+                    <ul>
+                        <li><span class="check">✓</span> Programa guiado paso a paso</li>
+                        <li><span class="check">✓</span> Hábitos y registro básico</li>
+                        <li><span class="check">✓</span> Comunidad y soporte</li>
+                    </ul>
+                    <div class="nivel-precio">$250 MXN / mes</div>
+                </div>
+            </article>
+
+            <article id="avanzado" class="nivel-card avanzado">
+                <div class="nivel-content">
+                    <div class="nivel-accent avanzado"></div>
+                    <span class="nivel-ribbon">RECOMENDADO</span>
+                    <span class="nivel-badge">CÓDIGO AVANZADO</span>
+                    <h3>CÓDIGO AVANZADO</h3>
+                    <p>Optimiza con datos y métricas. Conciencia y ajuste continuo.</p>
+                    <ul>
+                        <li><span class="check">✓</span> Todo lo de Iniciación</li>
+                        <li><span class="check">✓</span> Web App exclusiva</li>
+                        <li><span class="check">✓</span> Dashboard de rendimiento</li>
+                    </ul>
+                    <div class="nivel-precio">$450 MXN / mes</div>
+                </div>
+            </article>
+
+            <article id="maestro" class="nivel-card maestro">
+                <div class="nivel-content">
+                    <div class="nivel-accent maestro"></div>
+                    <span class="nivel-badge">CÓDIGO MAESTRO</span>
+                    <h3>CÓDIGO MAESTRO</h3>
+                    <p>Supervisión directa y perfección técnica y mental.</p>
+                    <ul>
+                        <li><span class="check">✓</span> Todo lo de Avanzado</li>
+                        <li><span class="check">✓</span> Coaching 1 a 1</li>
+                        <li><span class="check">✓</span> Análisis personalizado</li>
+                    </ul>
+                    <div class="nivel-precio">$950 MXN / mes</div>
+                </div>
+            </article>
+        </div>
+        <div class="action-footer">
+            <div id="detalleAlert" class="alert-banner" role="alert"></div>
+            <a id="btnAgendar" href="#" class="btn-primary">AGENDAR SESIÓN</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    © The Hidden Code — Disciplina, sistema y evolución.
+</footer>
+
+<script>
+(function () {
+    var selectedId = null;
+    var cards = document.querySelectorAll('.nivel-card');
+    var alertEl = document.getElementById('detalleAlert');
+    var btnAgendar = document.getElementById('btnAgendar');
+
+    function showAlert(message) {
+        alertEl.textContent = message;
+        alertEl.classList.add('show');
+        setTimeout(function () { alertEl.classList.remove('show'); }, 3000);
+    }
+
+    cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            cards.forEach(function (c) { c.classList.remove('selected'); });
+            card.classList.add('selected');
+            selectedId = card.id;
+            if (window.DB) window.DB.saveSelectedPlan(selectedId).catch(function(){})
+        });
+    });
+
+    btnAgendar.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!selectedId) {
+            showAlert('Selecciona un nivel para continuar.');
+            return;
+        }
+        if (window.DB) { window.DB.saveSelectedPlan(selectedId).catch(function(){}) }
+        window.location.href = 'confirmar.html?plan=' + encodeURIComponent(selectedId);
+    });
+})();
+</script>
+
+<script src="db.js"></script>
+<script src="base.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Método de pago | The Hidden Code</title>
+    <!-- ICONO DE LA PÁGINA: coloca tu archivo aquí -->
+    <!-- Reemplaza ruta/a/favicon.ico si usas .ico -->
+    <link rel="icon" href="icono.png" sizes="any">
+    <!-- Reemplaza ruta/a/icon.svg si usas SVG -->
+    <link rel="icon" type="image/png" href="icono.png">
+    <!-- Reemplaza ruta/a/apple-touch-icon.png para iOS -->
+    <link rel="icon" href="icono.png">
+    <link rel="stylesheet" href="estilos.css?v=11.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script>window.location.replace('public/pages/user/pago.html' + window.location.search);</script>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html">Iniciar sesión</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="block-hero">
+        <div class="container text-center">
+            <h1>AGREGAR MÉTODO DE PAGO</h1>
+            <p class="quote"><em>Completa tu suscripción con un método seguro.</em></p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="payment-card">
+            <div class="payment-header">
+                <h2 id="pagoPlan" class="payment-title">CÓDIGO</h2>
+                <span id="pagoPrecio" class="nivel-precio"></span>
+            </div>
+            <div id="pagoAlert" class="alert-banner" role="alert"></div>
+            <div class="payment-methods">
+                <div id="optCard" class="payment-option selected">
+                    <span>Tarjeta</span>
+                    <span>💳</span>
+                </div>
+                <div id="optPaypal" class="payment-option">
+                    <span>PayPal</span>
+                    <span>P</span>
+                </div>
+                <div id="optCrypto" class="payment-option">
+                    <span>Cripto</span>
+                    <span>₿</span>
+                </div>
+            </div>
+
+            <!-- Total a pagar -->
+            <div id="paymentTotalRow" class="payment-total">
+                Total a pagar: <span id="totalAmountDisplay">--</span>
+            </div>
+
+            <div class="payment-form" id="formCard">
+                <div class="card-icons">
+                    <div class="card-icon"></div>
+                    <div class="card-icon"></div>
+                    <div class="card-icon"></div>
+                </div>
+                <form id="cardForm" class="auth-form" action="#" method="post" novalidate>
+                    <div class="form-group">
+                        <label for="cardName">Nombre en la tarjeta</label>
+                        <input id="cardName" name="cardName" type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Número de tarjeta</label>
+                        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="payment-row">
+                        <div class="form-group">
+                            <label for="cardExp">Fecha</label>
+                            <input id="cardExp" name="cardExp" type="text" inputmode="numeric" placeholder="MM/AA" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvv">CVV</label>
+                            <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" placeholder="•••" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCountry">País</label>
+                            <input id="cardCountry" name="cardCountry" type="text" placeholder="México" required>
+                        </div>
+                    </div>
+                    <p class="payment-help">Tu membresía se renueva automáticamente. Puedes cancelar en cualquier momento.</p>
+                    <div class="payment-actions">
+                        <button type="submit" class="btn-primary">INICIAR MEMBRESÍA</button>
+                    </div>
+                </form>
+            </div>
+            <div class="payment-form" id="formPaypal" style="display:none">
+                <div class="payment-actions">
+                    <a id="btnPaypal" href="#" class="btn-primary">CONTINUAR CON PAYPAL</a>
+                </div>
+            </div>
+            <div class="payment-form" id="formCrypto" style="display:none">
+                <div class="payment-actions">
+                    <a id="btnCrypto" href="#" class="btn-primary">PAGAR CON CRIPTO</a>
+                </div>
+                <p class="payment-help" style="text-align:center; margin-top:10px;">Se abrirá una pasarela de pago segura.</p>
+            </div>
+        </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    © The Hidden Code — Disciplina, sistema y evolución.
+</footer>
+
+<script>
+(function () {
+    // Configuración de Stripe (Reemplaza con tu llave pública real)
+    // Sandbox: pk_test_...
+    var stripe = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx'); 
+    var elements = stripe.elements();
+    var style = {
+        base: {
+            color: '#32325d',
+            fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
+            fontSmoothing: 'antialiased',
+            fontSize: '16px',
+            '::placeholder': {
+                color: '#aab7c4'
+            }
+        },
+        invalid: {
+            color: '#fa755a',
+            iconColor: '#fa755a'
+        }
+    };
+    var card = elements.create('card', {style: style});
+    card.mount('#card-element');
+    card.addEventListener('change', function(event) {
+        var displayError = document.getElementById('card-errors');
+        if (event.error) {
+            displayError.textContent = event.error.message;
+        } else {
+            displayError.textContent = '';
+        }
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var plan = params.get('plan') || 'iniciacion';
+    var map = {
+        iniciacion: { nombre: 'CÓDIGO INICIACIÓN', precio: '$250 MXN / mes', total: '$250.00 MXN' },
+        avanzado:   { nombre: 'CÓDIGO AVANZADO',   precio: '$450 MXN / mes', total: '$450.00 MXN' },
+        maestro:    { nombre: 'CÓDIGO MAESTRO',    precio: '$950 MXN / mes', total: '$950.00 MXN' }
+    };
+    var info = map[plan] || map.iniciacion;
+    document.getElementById('pagoPlan').textContent = info.nombre;
+    document.getElementById('pagoPrecio').textContent = info.precio;
+    document.getElementById('totalAmountDisplay').textContent = info.total;
+
+    var alertEl = document.getElementById('pagoAlert');
+    var optCard = document.getElementById('optCard');
+    var optPaypal = document.getElementById('optPaypal');
+    var optCrypto = document.getElementById('optCrypto');
+    var formCard = document.getElementById('formCard');
+    var formPaypal = document.getElementById('formPaypal');
+    var formCrypto = document.getElementById('formCrypto');
+
+    function selectMethod(method) {
+        optCard.classList.remove('selected');
+        optPaypal.classList.remove('selected');
+        optCrypto.classList.remove('selected');
+        formCard.style.display = 'none';
+        formPaypal.style.display = 'none';
+        formCrypto.style.display = 'none';
+        
+        if (method === 'card') {
+            optCard.classList.add('selected');
+            formCard.style.display = 'block';
+        } else if (method === 'paypal') {
+            optPaypal.classList.add('selected');
+            formPaypal.style.display = 'block';
+        } else {
+            optCrypto.classList.add('selected');
+            formCrypto.style.display = 'block';
+        }
+    }
+    optCard.addEventListener('click', function () { selectMethod('card'); });
+    optPaypal.addEventListener('click', function () { selectMethod('paypal'); });
+    if (optCrypto) optCrypto.addEventListener('click', function () { selectMethod('crypto'); });
+
+    var cardForm = document.getElementById('cardForm');
+
+    function showAlert(message) {
+        alertEl.textContent = message;
+        alertEl.classList.add('show');
+        setTimeout(function () { alertEl.classList.remove('show'); }, 3000);
+    }
+
+    cardForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        
+        showAlert('Procesando pago...');
+        
+        stripe.createPaymentMethod({
+            type: 'card',
+            card: card,
+        }).then(function(result) {
+            if (result.error) {
+                showAlert(result.error.message);
+            } else {
+                // Send paymentMethod.id to server
+                processSubscription(result.paymentMethod.id);
+            }
+        });
+    });
+
+    function processSubscription(paymentMethodId) {
+        var planSlug = new URLSearchParams(window.location.search).get('plan') || 'iniciacion';
+        var planNameMap = {
+            'iniciacion': 'CÓDIGO INICIACIÓN',
+            'avanzado': 'CÓDIGO AVANZADO',
+            'maestro': 'CÓDIGO MAESTRO'
+        };
+        var targetName = planNameMap[planSlug];
+
+        fetch('public/plans.php')
+            .then(function(res){ return res.json(); })
+            .then(function(plans){
+                var planObj = plans.find(function(p){ return p.nombre === targetName; });
+                if (!planObj) throw new Error('Plan no encontrado en base de datos.');
+
+                return fetch('public/payment.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        plan_id: planObj.id_plan,
+                        provider: 'Stripe',
+                        payment_method_id: paymentMethodId 
+                    })
+                });
+            })
+            .then(function(res){ return res.json(); })
+            .then(function(data){
+                if (data.success) {
+                    showAlert('Pago exitoso. Suscripción activa.');
+                    setTimeout(function(){ window.location.href = 'Inicio.html'; }, 2000);
+                } else {
+                    throw new Error(data.error || 'Error en el pago');
+                }
+            })
+            .catch(function(err){
+                showAlert('Error: ' + err.message);
+            });
+    }
+
+    document.getElementById('btnPaypal').addEventListener('click', function (e) {
+        e.preventDefault();
+        showAlert('Redirigiendo a PayPal...');
+    });
+
+    var btnCrypto = document.getElementById('btnCrypto');
+    if (btnCrypto) {
+        btnCrypto.addEventListener('click', function (e) {
+            e.preventDefault();
+            showAlert('Redirigiendo a pasarela Cripto...');
+        });
+    }
+})();
+</script>
+<script src="base.js?v=3"></script>
+</body>
+</html>

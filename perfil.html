@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | The Hidden Code</title>
+    <link rel="icon" href="public/assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="public/manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="public/assets/css/estilos.css?v=11.3">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .profile-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            background: #000;
+        }
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anton', sans-serif;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+        .user-info h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            color: white;
+            text-transform: uppercase;
+        }
+        .user-email {
+            color: #888;
+            font-size: 14px;
+        }
+        .user-role {
+            color: #fdb931;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #888;
+            text-transform: uppercase;
+        }
+        .card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 0;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .plan-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--white);
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .plan-meta {
+            color: var(--gray);
+            font-size: 13px;
+        }
+        .status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 6px 12px;
+            border-radius: 0;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Anton', sans-serif;
+        }
+        .status-badge.inactive {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .btn-logout {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 14px 24px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Anton', sans-serif;
+        }
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-admin {
+            background: #fdb931;
+            color: #000;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+            font-family: 'Anton', sans-serif;
+            clip-path: polygon(2% 0, 100% 0, 100% 100%, 0% 100%, 0% 10%);
+        }
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            background: #e5a82e;
+        }
+        .btn-primary {
+            background: #fdb931;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 20%);
+        }
+        .btn-primary:hover {
+            background: #e5a82e;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        .hidden { display: none; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-item {
+            background: #111;
+            border: 1px solid #333;
+            padding: 16px;
+            border-radius: 0;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            display: block;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+        }
+        .stat-value.status-activo {
+            color: #10b981;
+        }
+        .stat-value.status-inactivo {
+            color: #fbbf24;
+        }
+        .stat-value.status-banned {
+            color: #ef4444;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            display: block;
+            font-family: 'Inter', sans-serif;
+        }
+        .activity-card {
+            padding: 20px;
+        }
+        .activity-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .activity-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .activity-item {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            padding: 16px;
+        }
+        .activity-label {
+            font-family: 'Anton', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        .activity-value {
+            font-family: 'Anton', sans-serif;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+        .activity-value.activity-weight-value {
+            font-size: 20px;
+            color: #fdb931;
+        }
+        .activity-meta {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+        }
+        @media (max-width: 768px) {
+            .profile-page { padding-top: 170px; }
+            .profile-header { flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+            .avatar-circle { width: 64px; height: 64px; font-size: 26px; }
+            .user-info h1 { font-size: 28px; line-height: 1.1; word-break: break-word; overflow-wrap: anywhere; }
+            .user-email { font-size: 13px; }
+            .user-role { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="public/pages/user/inicio.html" class="logo"><img class="logo-icon" src="public/assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="public/pages/user/inicio.html">Inicio</a>
+            <a href="public/pages/user/planes.html">Planes</a>
+            <a href="perfil.html" class="active">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="profile-page">
+    <div class="profile-container">
+        
+        <div id="loading" class="loading">Cargando perfil...</div>
+
+        <div id="profileContent" class="hidden">
+            <!-- Header with Avatar -->
+            <div class="profile-header">
+                <div class="avatar-circle" id="userInitials"></div>
+                <div class="user-info">
+                    <h1 id="userName"></h1>
+                    <div class="user-email" id="userEmail"></div>
+                    <div class="user-role" id="userRole"></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value" id="memberSince">-</span>
+                    <span class="stat-label">Miembro desde</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="accountStatus">-</span>
+                    <span class="stat-label">Estado de cuenta</span>
+                </div>
+            </div>
+
+            <!-- Subscription Card -->
+            <div class="section-title" id="subscriptionTitle">Tu Suscripción</div>
+            <div class="card">
+                <div id="activePlan" class="hidden">
+                    <div class="plan-status">
+                        <div>
+                            <div class="plan-name" id="planName"></div>
+                            <div class="plan-meta" id="planExpiry"></div>
+                        </div>
+                        <span class="status-badge">ACTIVA</span>
+                    </div>
+                </div>
+                <div id="noPlan" class="hidden">
+                    <div class="plan-status">
+                        <div>
+                            <div class="plan-name">Sin Plan Activo</div>
+                            <div class="plan-meta">Desbloquea tu potencial hoy.</div>
+                        </div>
+                        <span class="status-badge inactive">INACTIVO</span>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <a href="planes.html" class="btn-primary">VER PLANES</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="activitySection" class="hidden">
+                <div class="section-title">Resumen de tu actividad</div>
+                <div class="card activity-card">
+                    <div class="activity-grid">
+                        <div class="activity-item">
+                            <div class="activity-label">Última rutina</div>
+                            <div class="activity-value" id="activityRoutineMain"></div>
+                            <div class="activity-meta" id="activityRoutineMeta"></div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-label">Último peso</div>
+                            <div class="activity-value activity-weight-value" id="activityWeightMain"></div>
+                            <div class="activity-meta" id="activityWeightMeta"></div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-label">Bitácora</div>
+                            <div class="activity-value" id="activityLogMain"></div>
+                            <div class="activity-meta" id="activityLogMeta"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="userSpaceSection">
+                <div class="section-title">Tu Espacio</div>
+                <a href="public/pages/user/espacio.html" class="card" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: border-color 0.2s;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div style="background: #222; padding: 12px; border-radius: 50%;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        </div>
+                        <div>
+                            <div style="color: white; font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase;">Acceder a tu Espacio</div>
+                            <div style="color: #888; font-size: 13px; margin-top: 4px; font-family: 'Inter', sans-serif;">Gestiona tus rutinas, bitácora y progreso</div>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
+            </div>
+
+            <!-- Admin Action -->
+            <div id="adminSection" class="hidden">
+                <div class="section-title" style="color: #FDB931;">Administración</div>
+                <a href="public/admin_db.php" class="btn-admin">
+                    ACCEDER AL PANEL DE CONTROL
+                </a>
+            </div>
+
+            <!-- Actions -->
+            <div class="section-title">Cuenta</div>
+            <button id="logoutBtn" class="btn-logout">CERRAR SESIÓN</button>
+        </div>
+
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Fetch user data
+    fetch('public/me.php')
+        .then(function(r) { 
+            if (r.status === 401) {
+                window.location.href = 'login.html';
+                throw new Error('Unauthorized');
+            }
+            return r.json(); 
+        })
+        .then(function(data) {
+            if (!data.authenticated) return;
+
+            var u = data.user;
+            var s = data.subscription;
+            var activity = data.activity || {};
+
+            // Fill User Info
+            document.getElementById('userName').textContent = u.name;
+            document.getElementById('userEmail').textContent = u.email;
+            document.getElementById('userInitials').textContent = u.initials;
+            document.getElementById('memberSince').textContent = new Date(u.joined_at).toLocaleDateString();
+
+            var roleLabel = '';
+            if (u.role === 'admin') {
+                roleLabel = 'Administrador';
+            } else if (u.role === 'coach') {
+                roleLabel = 'Coach';
+            } else if (u.role === 'user') {
+                roleLabel = 'Usuario';
+            }
+            if (roleLabel) {
+                var roleEl = document.getElementById('userRole');
+                if (roleEl) {
+                    roleEl.textContent = roleLabel;
+                }
+            }
+
+            var statusValue = u.status || u.estado || 'activo';
+            var statusLabel = 'Activo';
+            var statusClass = 'status-activo';
+            if (statusValue === 'inactivo') {
+                statusLabel = 'Inactivo';
+                statusClass = 'status-inactivo';
+            } else if (statusValue === 'banned') {
+                statusLabel = 'Suspendido';
+                statusClass = 'status-banned';
+            }
+            var statusEl = document.getElementById('accountStatus');
+            if (statusEl) {
+                statusEl.textContent = statusLabel;
+                statusEl.classList.add(statusClass);
+            }
+
+            // Fill Subscription Info
+            if (s.active) {
+                document.getElementById('activePlan').classList.remove('hidden');
+                document.getElementById('planName').textContent = s.plan;
+                var date = new Date(s.ends_at).toLocaleDateString();
+                document.getElementById('planExpiry').textContent = 'Renueva el: ' + date;
+            } else {
+                document.getElementById('noPlan').classList.remove('hidden');
+            }
+
+            if (u.role === 'admin' || u.role === 'coach') {
+                document.getElementById('adminSection').classList.remove('hidden');
+                var userSpaceSection = document.getElementById('userSpaceSection');
+                if (userSpaceSection) {
+                    userSpaceSection.classList.add('hidden');
+                }
+                var subTitle = document.getElementById('subscriptionTitle');
+                if (subTitle) {
+                    if (u.role === 'admin') {
+                        subTitle.textContent = 'Tu Cuenta de Administrador';
+                    } else if (u.role === 'coach') {
+                        subTitle.textContent = 'Tu Cuenta de Coach';
+                    }
+                }
+            } else {
+                var activitySection = document.getElementById('activitySection');
+                if (activitySection) {
+                    var routineMain = document.getElementById('activityRoutineMain');
+                    var routineMeta = document.getElementById('activityRoutineMeta');
+                    var weightMain = document.getElementById('activityWeightMain');
+                    var weightMeta = document.getElementById('activityWeightMeta');
+                    var logMain = document.getElementById('activityLogMain');
+                    var logMeta = document.getElementById('activityLogMeta');
+                    if (activity.last_routine) {
+                        var rDate = new Date(activity.last_routine.date).toLocaleDateString();
+                        routineMain.textContent = activity.last_routine.name;
+                        routineMeta.textContent = 'Asignada el ' + rDate;
+                    } else {
+                        routineMain.textContent = 'Sin rutinas asignadas';
+                        routineMeta.textContent = 'Tu entrenador las verá aquí cuando las cree.';
+                    }
+                    if (activity.last_weight) {
+                        var wDate = new Date(activity.last_weight.date).toLocaleDateString();
+                        var value = activity.last_weight.value;
+                        var unit = activity.last_weight.unit || 'kg';
+                        weightMain.textContent = value + ' ' + unit;
+                        weightMeta.textContent = 'Registrado el ' + wDate;
+                    } else {
+                        weightMain.textContent = 'Sin registros';
+                        weightMeta.textContent = 'Registra tu peso en Proceso.';
+                    }
+                    if (activity.last_log) {
+                        var lDate = new Date(activity.last_log.date).toLocaleDateString();
+                        logMain.textContent = activity.last_log.title;
+                        logMeta.textContent = 'Última nota: ' + lDate;
+                    } else {
+                        logMain.textContent = 'Sin notas aún';
+                        logMeta.textContent = 'Usa la bitácora para registrar tus sensaciones.';
+                    }
+                    activitySection.classList.remove('hidden');
+                }
+            }
+
+            // Show content
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('profileContent').classList.remove('hidden');
+        })
+        .catch(function(e) {
+            console.error(e);
+        });
+
+    // Logout Logic
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        fetch('public/logout.php')
+            .then(function(r) { return r.json(); })
+            .then(function() {
+                window.location.href = 'login.html';
+            })
+            .catch(function() {
+                // Fallback if JSON fails (e.g. PHP error), just redirect
+                window.location.href = 'login.html';
+            });
+    });
+});
+</script>
+
+</body>
+</html>

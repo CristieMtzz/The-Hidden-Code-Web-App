@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="icon" type="image/png" href="../../assets/img/icono.png">
+    <link rel="icon" href="../../assets/img/icono.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+    <style>
+    .auth-wrapper { opacity: 0; transition: opacity 0.3s; }
+</style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html">Iniciar sesión</a>
+        </div>
+    </nav>
+    </header>
+
+<main class="auth-page">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img class="auth-logo" src="../../assets/img/icono.png" alt="Logo The Hidden Code" loading="lazy" decoding="async">
+                <h1 class="auth-title">INICIA SESIÓN</h1>
+            </div>
+            <div id="formAlert" class="alert-banner"></div>
+            <form id="loginForm" class="auth-form" action="#" method="post" novalidate>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <div class="password-wrapper">
+                        <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')" aria-label="Mostrar contraseña">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-block">INGRESAR</button>
+            </form>
+            <div class="auth-links">
+                <a class="auth-link" href="forgot_password.html">¿Olvidaste tu contraseña?</a>
+                <div class="auth-divider"></div>
+                <p class="auth-signup">¿Nuevo aquí? <a class="auth-link-strong" href="signup.html">Crear Cuenta</a></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <span>•</span>
+        <a href="/privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="/suscripciones.html">Política de Suscripciones</a>
+        <span>•</span>
+        <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+    </p>
+</footer>
+
+<script>
+(function(){
+  fetch('../../me.php', { credentials: 'include' })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.authenticated) {
+          window.location.replace('perfil.html');
+      } else {
+          var wrapper = document.querySelector('.auth-wrapper');
+          if (wrapper) wrapper.style.opacity = '1';
+      }
+    })
+    .catch(function(){
+        var wrapper = document.querySelector('.auth-wrapper');
+        if (wrapper) wrapper.style.opacity = '1';
+    });
+
+  var form = document.getElementById('loginForm');
+  var alertEl = document.getElementById('formAlert');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    
+    if (!email || !password) {
+        if (alertEl) {
+            alertEl.textContent = 'Por favor completa todos los campos.';
+            alertEl.classList.add('show');
+            setTimeout(function () { alertEl.classList.remove('show'); }, 3000);
+        }
+        return;
+    }
+
+    fetch('../../csrf.php').then(function(r){return r.json()}).then(function(cs){
+      var token = cs && cs.token ? cs.token : '';
+      return fetch('../../login.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ csrf_token: token, email: email, password: password }).toString()
+      });
+    }).then(function(r){
+      if (!r.ok) throw new Error('error');
+      return r.json();
+    }).then(function(data){
+      if (data.ok) {
+          try {
+              sessionStorage.setItem('is_auth','1');
+              localStorage.removeItem('achievementsState');
+              localStorage.removeItem('achiev.viewedTechniques');
+              localStorage.removeItem('achiev.completedRoutineIds');
+              localStorage.removeItem('achiev.lastCompletedDate');
+          } catch(e) {}
+          window.location.href = data.redirect;
+      } else {
+          showToast(data.error || 'Credenciales inválidas', 'error');
+      }
+    }).catch(function(err){
+      showToast('Error de conexión', 'error');
+    });
+  });
+})();
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+</body>
+</html>

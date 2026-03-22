@@ -1,0 +1,20 @@
+{
+  "name": "The Hidden Code",
+  "short_name": "HiddenCode",
+  "start_url": "pages/user/login.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#fdb931",
+  "icons": [
+    {
+      "src": "assets/img/icono.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icono.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

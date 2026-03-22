@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+    (function(){
+        var p = 'public/pages/user/proceso.html';
+        var q = window.location.search || '';
+        var h = window.location.hash || '';
+        window.location.replace(p + q + h);
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso | The Hidden Code</title>
+    <link rel="icon" href="public/assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="public/manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="public/assets/css/estilos.css?v=11.1">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .page-wrapper {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #000000, #0a0a0a);
+        }
+        .container-fluid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 48px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 16px;
+            transition: color 0.2s;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-btn:hover { color: #fdb931; }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #333;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 18px;
+            padding: 12px 0;
+            cursor: pointer;
+            position: relative;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+        .tab-btn:hover {
+            color: #ccc;
+        }
+        .tab-btn.active {
+            color: white;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #fdb931;
+        }
+        
+        /* Weight Section */
+        .weight-card {
+            background: #111;
+            padding: 24px;
+            border: 1px solid #333;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .input-dark {
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            padding: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            border-radius: 0;
+            transition: border-color 0.2s;
+        }
+        .input-dark:focus {
+            border-color: #fdb931;
+            outline: none;
+        }
+        .btn-action {
+            background: #fdb931;
+            color: black;
+            border: none;
+            padding: 14px 28px;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 20%);
+        }
+        .btn-action:hover {
+            background: #e5a82e;
+            transform: translateY(-2px);
+        }
+
+        /* Photos Section */
+        .photo-upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .photo-input-box {
+            border: 2px dashed #333;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            background: #111;
+        }
+        .photo-input-box:hover {
+            border-color: #fdb931;
+            background: #161616;
+        }
+        .photo-label {
+            color: #888;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 10px;
+            display: block;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 200px;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .history-grid {
+            display: grid;
+            gap: 40px;
+        }
+        .history-item {
+            background: #111;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+        .history-date {
+            color: #fdb931;
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-weight: bold;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .photos-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .photos-row img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 1px solid #333;
+            cursor: zoom-in;
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="public/pages/user/inicio.html" class="logo"><img class="logo-icon" src="public/assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="espacio.html">Tu Espacio</a>
+            <a href="perfil.html">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+    <div class="container-fluid">
+        
+        <div class="header-flex">
+            <div>
+                <a href="espacio.html" class="back-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    VOLVER
+                </a>
+                <h1 class="page-title">Proceso y Evolución</h1>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('peso')">Evolución de Peso</button>
+            <button class="tab-btn" onclick="switchTab('fotos')">Fotos de Progreso</button>
+        </div>
+
+        <!-- Tab: Peso -->
+        <div id="tabPeso">
+            <div class="weight-card" id="addWeightBox">
+                <h3 style="color: white; margin-bottom: 16px; font-size: 24px; font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 1px;">Registrar Nuevo Peso</h3>
+                <p style="color:#888; font-size:14px; margin-bottom:16px; max-width:520px;">
+                    Anota tu peso con la misma frecuencia (por ejemplo, cada mañana después de ir al baño). No busques que cada número baje, buscamos la tendencia a lo largo de las semanas.
+                </p>
+                <div class="input-group">
+                    <input type="number" id="weightInput" class="input-dark" step="0.1" placeholder="Ej: 72.4">
+                    <select id="unitInput" class="input-dark">
+                        <option value="kg">kg</option>
+                        <option value="lbs">lbs</option>
+                    </select>
+                    <button class="btn-action" onclick="saveWeight()">GUARDAR</button>
+                </div>
+            </div>
+
+            <div class="weight-card">
+                <canvas id="weightChart" style="max-height: 400px;"></canvas>
+            </div>
+            
+            <div id="weightHistory" style="color: #888; margin-top: 20px;"></div>
+        </div>
+
+        <!-- Tab: Fotos -->
+        <div id="tabFotos" class="hidden">
+            <div class="weight-card" id="uploadPhotosBox">
+                <h3 style="color: white; margin-bottom: 16px; font-size: 24px; font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 1px;">Subir Fotos de Progreso</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 20px; max-width:620px;">
+                    Usa ropa similar, misma luz y misma distancia a la cámara cada vez. No buscamos fotos “perfectas”, buscamos que tu evolución sea fácil de comparar con el tiempo.
+                </p>
+                
+                <form id="photoForm">
+                    <div class="photo-upload-grid">
+                        <!-- Frente -->
+                        <div class="photo-input-box" onclick="document.getElementById('fileFrente').click()">
+                            <span class="photo-label">Frente</span>
+                            <span class="plus-icon" style="font-size: 30px; color: #444;">+</span>
+                            <input type="file" id="fileFrente" name="frente" accept="image/*" style="display: none;" onchange="previewImage(this, 'prevFrente')">
+                            <img id="prevFrente" class="preview-img">
+                        </div>
+                        <!-- Espalda -->
+                        <div class="photo-input-box" onclick="document.getElementById('fileEspalda').click()">
+                            <span class="photo-label">Espalda</span>
+                            <span class="plus-icon" style="font-size: 30px; color: #444;">+</span>
+                            <input type="file" id="fileEspalda" name="espalda" accept="image/*" style="display: none;" onchange="previewImage(this, 'prevEspalda')">
+                            <img id="prevEspalda" class="preview-img">
+                        </div>
+                        <!-- Perfil Der -->
+                        <div class="photo-input-box" onclick="document.getElementById('filePerfilDer').click()">
+                            <span class="photo-label">Perfil Derecho</span>
+                            <span class="plus-icon" style="font-size: 30px; color: #444;">+</span>
+                            <input type="file" id="filePerfilDer" name="perfil_der" accept="image/*" style="display: none;" onchange="previewImage(this, 'prevPerfilDer')">
+                            <img id="prevPerfilDer" class="preview-img">
+                        </div>
+                        <!-- Perfil Izq -->
+                        <div class="photo-input-box" onclick="document.getElementById('filePerfilIzq').click()">
+                            <span class="photo-label">Perfil Izquierdo</span>
+                            <span class="plus-icon" style="font-size: 30px; color: #444;">+</span>
+                            <input type="file" id="filePerfilIzq" name="perfil_izq" accept="image/*" style="display: none;" onchange="previewImage(this, 'prevPerfilIzq')">
+                            <img id="prevPerfilIzq" class="preview-img">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-action" onclick="uploadPhotos()">SUBIR FOTOS</button>
+                </form>
+            </div>
+
+            <div id="photosHistory" class="history-grid">
+                <!-- History Items -->
+            </div>
+
+            <!-- Comparison Tool Modal -->
+            <div id="comparisonModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; padding: 20px; overflow-y: auto;">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: #fff; font-family: 'Anton', sans-serif; margin: 0;">COMPARAR PROGRESO</h2>
+                        <button onclick="closeComparison()" style="background: none; border: none; color: #fff; font-size: 24px; cursor: pointer;">&times;</button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <!-- Before -->
+                        <div>
+                            <select id="compareBeforeDate" onchange="updateComparison()" style="width: 100%; padding: 10px; background: #222; color: #fff; border: 1px solid #333; margin-bottom: 10px;"></select>
+                            <div class="photo-upload-grid" id="compareBeforeGrid" style="grid-template-columns: repeat(2, 1fr);">
+                                <!-- Photos injected via JS -->
+                            </div>
+                        </div>
+                        <!-- After -->
+                        <div>
+                            <select id="compareAfterDate" onchange="updateComparison()" style="width: 100%; padding: 10px; background: #222; color: #fff; border: 1px solid #333; margin-bottom: 10px;"></select>
+                            <div class="photo-upload-grid" id="compareAfterGrid" style="grid-template-columns: repeat(2, 1fr);">
+                                <!-- Photos injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+let weightChart = null;
+const urlParams = new URLSearchParams(window.location.search);
+const viewUserId = urlParams.get('userId');
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('public/me.php', { credentials: 'include' })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.authenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            window.CSRF_TOKEN = data.csrf || '';
+            const navTuEspacio = document.querySelector('.nav-links a[href="espacio.html"]');
+            if (navTuEspacio && (data.user.role === 'admin' || data.user.role === 'coach')) {
+                navTuEspacio.remove();
+            }
+            if (viewUserId && (data.user.role === 'admin' || data.user.role === 'coach')) {
+                fetch('public/me.php?view_user_id=' + viewUserId, { credentials: 'include' })
+                    .then(r => r.json())
+                    .then(targetData => {
+                        if (targetData.user) {
+                             document.querySelector('.page-title').innerHTML += ` <span style="color: #666; font-size: 24px;">/ ${targetData.user.name}</span>`;
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        if (typeof showToast === 'function') {
+                            showToast('Error al cargar el atleta objetivo', 'error');
+                        }
+                    });
+            }
+            
+            loadWeights();
+            loadPhotos();
+        })
+        .catch(err => {
+            console.error(err);
+            if (typeof showToast === 'function') {
+                showToast('Error al cargar tus datos. Reintenta.', 'error');
+            }
+        });
+});
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn')[tab === 'peso' ? 0 : 1].classList.add('active');
+    
+    document.getElementById('tabPeso').classList.add('hidden');
+    document.getElementById('tabFotos').classList.add('hidden');
+    
+    document.getElementById(tab === 'peso' ? 'tabPeso' : 'tabFotos').classList.remove('hidden');
+}
+
+// --- WEIGHT ---
+let weightsLoadTries = 0;
+function withTs(u){ return u + (u.indexOf('?')>=0?'&':'?') + 't=' + Date.now(); }
+function loadWeights() {
+    let url = 'public/api_proceso.php?action=peso';
+    if (viewUserId) url += '&user_id=' + viewUserId;
+    url = withTs(url);
+    
+    fetch(url, { credentials: 'include' })
+        .then(r => r.json())
+        .then(res => {
+            const data = res.data || [];
+            renderChart(data);
+            renderWeightHistory(data);
+        })
+        .catch(err => {
+            console.error(err);
+            weightsLoadTries++;
+            if (weightsLoadTries <= 3) {
+                showToast('Error al cargar historial de peso. Reintentando (' + weightsLoadTries + '/3)...', 'error');
+                setTimeout(loadWeights, weightsLoadTries * 600);
+            } else {
+                showToast('Error al cargar historial de peso', 'error');
+            }
+        });
+}
+
+function saveWeight() {
+    const peso = document.getElementById('weightInput').value;
+    const unidad = document.getElementById('unitInput').value;
+    
+    if (!peso) return showToast('Ingresa un peso válido', 'error');
+    
+    fetch('public/api_proceso.php?action=peso', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.CSRF_TOKEN || '') },
+        credentials: 'include',
+        body: JSON.stringify({ peso: peso, unidad: unidad })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            showToast('Peso registrado');
+            document.getElementById('weightInput').value = '';
+            loadWeights();
+        } else {
+            showToast(res.error, 'error');
+        }
+    });
+}
+
+function renderChart(data) {
+    const ctx = document.getElementById('weightChart').getContext('2d');
+    
+    if (weightChart) weightChart.destroy();
+    
+    const labels = data.map(d => new Date(d.fecha).toLocaleDateString());
+    const values = data.map(d => d.peso);
+    
+    weightChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Peso',
+                data: values,
+                borderColor: '#fdb931',
+                backgroundColor: 'rgba(253, 185, 49, 0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { grid: { color: '#333' }, ticks: { color: '#888' } },
+                x: { grid: { display: false }, ticks: { color: '#888' } }
+            }
+        }
+    });
+}
+
+function renderWeightHistory(data) {
+    const div = document.getElementById('weightHistory');
+    div.innerHTML = '<h4 style="color:white; margin-bottom:8px; font-family: \'Anton\', sans-serif; text-transform: uppercase; letter-spacing: 1px;">Historial</h4>';
+    if (data.length === 0) {
+        div.innerHTML += '<p style="color:#666; font-size:14px; max-width:520px;">Aún no has registrado tu peso. Empieza con el valor actual y, a partir de ahí, registra con la misma rutina para que el gráfico tenga sentido.</p>';
+        return;
+    }
+    
+    data.reverse().forEach(d => {
+        div.innerHTML += `
+            <div style="border-bottom:1px solid #333; padding:12px 0; display:flex; justify-content:space-between; align-items: center;">
+                <span style="color: #ccc;">${new Date(d.fecha).toLocaleDateString()} ${new Date(d.fecha).toLocaleTimeString()}</span>
+                <span style="color:#fdb931; font-weight:bold; font-family: 'Anton', sans-serif; letter-spacing: 1px;">${d.peso} ${d.unidad}</span>
+            </div>
+        `;
+    });
+}
+
+// --- PHOTOS ---
+function previewImage(input, imgId) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.getElementById(imgId);
+            const container = input.parentElement;
+            
+            img.src = e.target.result;
+            img.style.display = 'block';
+            
+            // Hide plus icon
+            const plusIcon = container.querySelector('.plus-icon');
+            if (plusIcon) plusIcon.style.display = 'none';
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function uploadPhotos() {
+    const form = document.getElementById('photoForm');
+    const formData = new FormData(form);
+    
+    // Validate at least one photo
+    let hasFile = false;
+    for (let p of formData.entries()) {
+        if (p[1].size > 0) hasFile = true;
+    }
+    
+    if (!hasFile) return showToast('Selecciona al menos una foto', 'error');
+    
+    // Append target user ID if viewing as coach
+    if (viewUserId) {
+        formData.append('user_id', viewUserId);
+    }
+    
+    fetch('public/api_proceso.php?action=fotos', {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': (window.CSRF_TOKEN || '') },
+        credentials: 'include',
+        body: formData
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            showToast('Fotos subidas correctamente');
+            form.reset();
+            
+            // Reset UI
+            document.querySelectorAll('.photo-input-box').forEach(box => {
+                const img = box.querySelector('.preview-img');
+                const plus = box.querySelector('.plus-icon');
+                
+                if (img) {
+                    img.style.display = 'none';
+                    img.src = '';
+                }
+                if (plus) plus.style.display = 'block'; // Restore plus
+            });
+            
+            loadPhotos();
+        } else {
+            showToast(res.error || 'Error al subir', 'error');
+        }
+    });
+}
+
+let photosData = []; // Store fetched photos
+
+let photosLoadTries = 0;
+function loadPhotos() {
+    let url = 'public/api_proceso.php?action=fotos';
+    if (viewUserId) url += '&user_id=' + viewUserId;
+    url = withTs(url);
+
+    fetch(url, { credentials: 'include' })
+        .then(r => r.json())
+        .then(res => {
+            photosData = res.data || [];
+            renderPhotosHistory(photosData);
+
+            // Add Compare Button if > 1 entry
+            if (photosData.length > 1) {
+                const container = document.getElementById('photosHistory');
+                // Insert button after the title (which is the first element added by renderPhotosHistory)
+                const btnDiv = document.createElement('div');
+                btnDiv.style.marginBottom = '24px';
+                
+                const btn = document.createElement('button');
+                btn.className = 'btn-action';
+                btn.style.width = '100%';
+                btn.style.justifyContent = 'center';
+                btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M9 18l6-6-6-6"/></svg> COMPARAR ANTES / DESPUÉS`;
+                btn.onclick = openComparison;
+                
+                btnDiv.appendChild(btn);
+                
+                // Insert after H3 (index 0)
+                if (container.children.length > 0) {
+                    container.insertBefore(btnDiv, container.children[1]); 
+                } else {
+                    container.appendChild(btnDiv);
+                }
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            photosLoadTries++;
+            if (typeof showToast === 'function') {
+                if (photosLoadTries <= 3) {
+                    showToast('Error al cargar fotos de progreso. Reintentando (' + photosLoadTries + '/3)...', 'error');
+                    setTimeout(loadPhotos, photosLoadTries * 600);
+                } else {
+                    showToast('Error al cargar fotos de progreso', 'error');
+                }
+            }
+        });
+}
+
+function openComparison() {
+    const modal = document.getElementById('comparisonModal');
+    const selBefore = document.getElementById('compareBeforeDate');
+    const selAfter = document.getElementById('compareAfterDate');
+    
+    // Populate Selects
+    selBefore.innerHTML = '';
+    selAfter.innerHTML = '';
+    
+    // Reverse order for display (Newest first in dropdown usually better, but for comparison maybe chronological?)
+    // Let's stick to the array order (which comes from DB, usually DESC or ASC depending on query)
+    // The query in api_proceso.php usually orders by fecha DESC.
+    // So index 0 is Newest.
+    
+    photosData.forEach((p, idx) => {
+        const date = new Date(p.fecha).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+        const opt1 = new Option(date, idx);
+        const opt2 = new Option(date, idx);
+        selBefore.add(opt1);
+        selAfter.add(opt2);
+    });
+    
+    // Default: Before = Oldest (Last index), After = Newest (Index 0)
+    if(photosData.length > 0) {
+        selBefore.value = photosData.length - 1; 
+        selAfter.value = 0; 
+    }
+
+    modal.classList.remove('hidden');
+    // Disable scroll on body
+    document.body.style.overflow = 'hidden';
+    updateComparison();
+}
+
+function closeComparison() {
+    document.getElementById('comparisonModal').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function updateComparison() {
+    const idxBefore = document.getElementById('compareBeforeDate').value;
+    const idxAfter = document.getElementById('compareAfterDate').value;
+    
+    const pBefore = photosData[idxBefore];
+    const pAfter = photosData[idxAfter];
+    
+    renderComparisonGrid('compareBeforeGrid', pBefore);
+    renderComparisonGrid('compareAfterGrid', pAfter);
+}
+
+function renderComparisonGrid(id, item) {
+    const grid = document.getElementById(id);
+    grid.innerHTML = '';
+    
+    const types = ['foto_frente', 'foto_espalda', 'foto_perfil_der', 'foto_perfil_izq'];
+    const labels = ['Frente', 'Espalda', 'Perfil Der.', 'Perfil Izq.'];
+    
+    types.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.style.background = '#111';
+        div.style.padding = '8px';
+        div.style.textAlign = 'center';
+        div.style.border = '1px solid #333';
+        
+        if(item && item[t]) {
+            div.innerHTML = `
+                <div style="position: relative; padding-bottom: 133%; overflow: hidden;">
+                    <img src="public/${item[t]}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in;" onclick="window.open(this.src)">
+                </div>
+                <div style="color:#888; font-size:11px; margin-top:6px; text-transform:uppercase; font-family: 'Anton', sans-serif; letter-spacing: 1px;">${labels[i]}</div>
+            `;
+        } else {
+            div.innerHTML = `
+                <div style="position: relative; padding-bottom: 133%; background: #0a0a0a; display: flex; align-items: center; justify-content: center;">
+                    <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #333; font-size: 10px; text-transform: uppercase;">Sin foto</span>
+                </div>
+                <div style="color:#888; font-size:11px; margin-top:6px; text-transform:uppercase; font-family: 'Anton', sans-serif; letter-spacing: 1px;">${labels[i]}</div>
+            `;
+        }
+        grid.appendChild(div);
+    });
+}
+
+function renderPhotosHistory(data) {
+    const container = document.getElementById('photosHistory');
+    container.innerHTML = '<h3 style="color: white; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 10px; font-family: \'Anton\', sans-serif; text-transform: uppercase; letter-spacing: 1px;">Galería de Evolución</h3>';
+    
+    if (data.length === 0) {
+        container.innerHTML += '<p style="color:#666; text-align:left; padding: 20px; background: #111; border: 1px dashed #333; font-size:14px; max-width:620px;">Todavía no has subido fotos de progreso. Empieza con un set inicial (frente, espalda y perfiles) y luego repite cada ciertas semanas para ver cambios reales más allá del peso.</p>';
+        return;
+    }
+    
+    data.forEach(item => {
+        const dateObj = new Date(item.fecha);
+        const dateStr = dateObj.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const timeStr = dateObj.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        
+        let html = `
+            <div class="history-item">
+                <div class="history-date" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="font-size: 1.1em;">${dateStr}</span>
+                        <span style="color: #666; font-weight: normal; margin-left: 10px; font-family: 'Inter', sans-serif; font-size: 14px; text-transform: none;">${timeStr}</span>
+                    </div>
+                    <button onclick="deletePhotoSet(${item.id_progreso})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:12px; text-transform: uppercase; font-family: 'Anton', sans-serif; letter-spacing: 1px; display: flex; align-items: center; gap: 4px;">
+                        ELIMINAR
+                    </button>
+                </div>
+                <div class="photos-row">
+        `;
+        
+        ['foto_frente', 'foto_espalda', 'foto_perfil_der', 'foto_perfil_izq'].forEach(key => {
+            if (item[key]) {
+                const label = key.replace('foto_', '').replace('_', ' ');
+                html += `
+                    <div style="text-align: center;">
+                        <div style="font-size:11px; color:#888; margin-bottom:6px; text-transform:uppercase; letter-spacing: 1px; font-family: 'Anton', sans-serif;">${label}</div>
+                        <div style="position: relative; overflow: hidden; border-radius: 0; border: 1px solid #333;">
+                            <img src="public/${item[key]}" 
+                                 style="width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s; cursor: zoom-in;"
+                                 onclick="window.open(this.src)"
+                                 onmouseover="this.style.transform='scale(1.05)'"
+                                 onmouseout="this.style.transform='scale(1)'"
+                                 onerror="this.onerror=null; this.src='https://via.placeholder.com/200x250?text=Error+Imagen';">
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div style="display:flex; flex-direction: column; align-items:center; justify-content:center; height:220px; border:1px dashed #333; border-radius: 0; background: #0a0a0a;">
+                        <span style="color: #444; font-size: 12px; text-transform: uppercase; font-family: 'Anton', sans-serif;">Sin foto</span>
+                    </div>
+                `;
+            }
+        });
+        
+        html += `</div></div>`;
+        container.innerHTML += html;
+    });
+}
+
+function deletePhotoSet(id) {
+    Swal.fire({
+        title: '¿ELIMINAR REGISTRO?',
+        text: "No podrás revertir esta acción.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'SÍ, ELIMINAR',
+        cancelButtonText: 'CANCELAR',
+        background: '#111',
+        color: '#fff',
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: 'transparent'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            fetch('public/api_proceso.php?action=fotos', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': (window.CSRF_TOKEN || '')
+                },
+                credentials: 'include',
+                body: JSON.stringify({ id_progreso: id })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Registro eliminado correctamente');
+                    loadPhotos();
+                } else {
+                    showToast(data.error || 'Error al eliminar', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Error de conexión', 'error');
+            });
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

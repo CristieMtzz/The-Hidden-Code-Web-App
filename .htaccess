@@ -1,0 +1,26 @@
+Options -Indexes
+RewriteEngine On
+# Forzar HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Canonicalizar rutas duplicadas accidentalmente
+RewriteRule ^public/pages/user/public/pages/user/(.*)$ public/pages/user/$1 [L]
+# Favicon
+RewriteRule ^favicon\.ico$ public/assets/img/icono.png [L]
+# URLs cortas de páginas → ruta real en /public/pages/user
+RewriteRule ^(inicio|planes|login|perfil|espacio|logros|niveles-detalle)\.html$ public/pages/user/$1.html [L]
+# Página raíz → inicio.html dentro de /public
+RewriteRule ^$ public/pages/user/inicio.html [L]
+# Redirigir a /public si no empieza por /public y no existe archivo/carpeta en raíz
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L]
+# Denegar acceso directo a tipos sensibles
+<FilesMatch "\.(sql|zip|bak|log|env|ini|conf)$">
+  Require all denied
+</FilesMatch>
+# Proteger el archivo .env
+<Files ".env">
+Require all denied
+</Files>

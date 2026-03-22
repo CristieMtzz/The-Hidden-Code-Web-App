@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+    (function(){
+        var p = 'public/pages/user/espacio.html';
+        var q = window.location.search || '';
+        var h = window.location.hash || '';
+        window.location.replace(p + q + h);
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Espacio | The Hidden Code</title>
+    <link rel="icon" href="public/assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="public/manifest.json">
+    <meta name="theme-color" content="#fdb931">
+    <link rel="stylesheet" href="public/assets/css/estilos.css?v=11.3">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+
+        /* Page Specific Styles */
+        .espacio-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #000000, #0a0a0a);
+        }
+        .espacio-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .page-header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .header-content h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 48px;
+            letter-spacing: 2px;
+            color: #fff;
+            margin: 0;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .header-content p {
+            color: #888;
+            font-size: 16px;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            margin-bottom: 24px;
+        }
+        .back-link:hover {
+            color: #fdb931;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .hidden { display: none; }
+
+        /* Enhanced Panel Grid */
+        .user-panel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 600px) {
+            .user-panel-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .panel-card { min-height: 170px; padding: 28px; }
+            .panel-title { font-size: 22px; }
+            .panel-icon { width: 42px; height: 42px; }
+        }
+        .panel-card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 40px;
+            border-radius: 0; /* Sharp corners for modern brutalist look */
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(253, 185, 49, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .panel-card:hover {
+            background: #161616;
+            border-color: #fdb931;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .panel-card:hover::before {
+            opacity: 1;
+        }
+        .panel-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            color: #555;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .panel-card:hover .panel-icon {
+            color: #fdb931;
+            transform: scale(1.1);
+        }
+        .panel-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .panel-card:hover .panel-title {
+            color: #fdb931;
+        }
+        .panel-desc {
+            font-size: 14px;
+            color: #888;
+            font-family: 'Inter', sans-serif;
+            display: block;
+            width: 80%;
+            margin: 0 auto;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="public/pages/user/inicio.html" class="logo"><img class="logo-icon" src="public/assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="public/pages/user/inicio.html">Inicio</a>
+            <a href="public/pages/user/planes.html">Planes</a>
+            <a href="perfil.html">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="espacio-page">
+    <div class="espacio-container">
+        
+        <div id="loading" class="loading">Cargando tu espacio...</div>
+
+        <div id="espacioContent" class="hidden">
+            <a href="perfil.html" class="back-link" id="mainBackLink">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                VOLVER AL PERFIL
+            </a>
+
+            <div class="page-header">
+                <div class="header-content">
+                    <h1>Tu Espacio Personal</h1>
+                    <p>Revisa tus rutinas, registra cada sesión en la bitácora y sigue tu progreso en Proceso y Análisis.</p>
+                </div>
+            </div>
+
+            <!-- User Workspace (Rutinas, Bitácora, Proceso, Análisis) -->
+            <div class="user-panel-grid">
+                <!-- Rutinas -->
+                <a href="rutinas.html" class="panel-card">
+                    <svg class="panel-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    <span class="panel-title">Rutinas</span>
+                    <span class="panel-desc">Tus planes de entrenamiento</span>
+                </a>
+                
+                <!-- Bitácora -->
+                <a href="bitacora.html" class="panel-card">
+                    <svg class="panel-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span class="panel-title">Bitácora</span>
+                    <span class="panel-desc">Registro diario de actividad</span>
+                </a>
+
+                <!-- Proceso -->
+                <a href="proceso.html" class="panel-card">
+                    <svg class="panel-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                    <span class="panel-title">Proceso</span>
+                    <span class="panel-desc">Evolución de peso y fotos</span>
+                </a>
+
+                <!-- Análisis -->
+                <a href="analisis.html" class="panel-card">
+                    <svg class="panel-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span class="panel-title">Análisis</span>
+                    <span class="panel-desc">Métricas y rendimiento</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auth Check
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewUserId = urlParams.get('userId');
+    let fetchUrl = 'public/me.php';
+    if (viewUserId) {
+        fetchUrl += '?view_user_id=' + viewUserId;
+    }
+    fetchUrl += (fetchUrl.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now();
+    let meAbort = null;
+
+    if (meAbort) { try { meAbort.abort(); } catch(e){} }
+    meAbort = new AbortController();
+    const signal = meAbort.signal;
+
+    fetch(fetchUrl, { credentials: 'include', cache: 'no-store', signal })
+        .then(function(r) { 
+            if (r.status === 401) {
+                window.location.href = 'login.html';
+                throw new Error('Unauthorized');
+            }
+            return r.json(); 
+        })
+        .then(function(data) {
+            if (!data.authenticated) return;
+            var userRole = data.user && data.user.role ? data.user.role : null;
+            if (!viewUserId && (userRole === 'admin' || userRole === 'coach')) {
+                window.location.href = 'public/admin_db.php?t=' + Date.now();
+                return;
+            }
+            
+            // If viewing as admin/coach, show banner and update links
+            if (viewUserId) {
+                // Update Back Link to Admin Panel
+                const backLink = document.getElementById('mainBackLink');
+                if (backLink) {
+                    backLink.href = 'public/admin_db.php?t=' + Date.now();
+                    backLink.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        VOLVER AL PANEL
+                    `;
+                }
+
+                // Update Rutinas link
+                const rutinasLink = document.querySelector('a[href="rutinas.html"]');
+                if (rutinasLink) {
+                    rutinasLink.href = 'rutinas.html?userId=' + viewUserId + '&t=' + Date.now();
+                }
+
+                // Update Bitacora link
+                const bitacoraLink = document.querySelector('a[href="bitacora.html"]');
+                if (bitacoraLink) {
+                    bitacoraLink.href = 'bitacora.html?userId=' + viewUserId + '&t=' + Date.now();
+                }
+
+                // Update Proceso link
+                const procesoLink = document.querySelector('a[href="proceso.html"]');
+                if (procesoLink) {
+                    procesoLink.href = 'proceso.html?userId=' + viewUserId + '&t=' + Date.now();
+                }
+
+                // Update Análisis link
+                const analisisLink = document.querySelector('a[href="analisis.html"]');
+                if (analisisLink) {
+                    analisisLink.href = 'analisis.html?userId=' + viewUserId + '&t=' + Date.now();
+                }
+                
+                // Change title to show we are viewing another user
+                document.querySelector('.header-content h1').textContent = 'Espacio de ' + data.user.name;
+                document.querySelector('.header-content p').textContent = 'VISTA DE ENTRENADOR';
+                document.querySelector('.header-content p').style.color = '#fdb931';
+            }
+
+            // Show content
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('espacioContent').classList.remove('hidden');
+        })
+        .catch(function(e) {
+            console.error(e);
+        });
+});
+</script>
+
+</body>
+</html>

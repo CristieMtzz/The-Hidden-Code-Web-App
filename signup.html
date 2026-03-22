@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear cuenta | The Hidden Code</title>
+    <!-- ICONO DE LA PÁGINA: coloca tu archivo aquí -->
+    <!-- Reemplaza ruta/a/favicon.ico si usas .ico -->
+    <link rel="icon" href="icono.png" sizes="any">
+    <!-- Reemplaza ruta/a/icon.svg si usas SVG -->
+    <link rel="icon" type="image/png" href="icono.png">
+    <!-- Reemplaza ruta/a/apple-touch-icon.png para iOS -->
+    <link rel="icon" href="icono.png">
+    <link rel="stylesheet" href="estilos.css?v=11.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script>window.location.replace('public/pages/user/signup.html');</script>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html" id="navLogin">Iniciar sesión</a>
+        </div>
+    </nav>
+</header>
+
+<main class="auth-page">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img class="auth-logo" src="icono.png" alt="Logo The Hidden Code" loading="lazy" decoding="async">
+                <h1 class="auth-title">CREAR CUENTA</h1>
+            </div>
+            <div id="formAlert" class="alert-banner"></div>
+            <form id="signupForm" class="auth-form" action="#" method="post" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Nombre completo</label>
+                    <input id="fullName" name="fullName" type="text" placeholder="Tu nombre completo" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\\s]+$">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <div class="password-wrapper">
+                        <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')" aria-label="Mostrar contraseña">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-block">CREAR CUENTA</button>
+            </form>
+            <div class="auth-links">
+                <p class="auth-signup">¿Ya tienes cuenta? <a class="auth-link-strong" href="login.html">Ingresar</a></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    © The Hidden Code — Disciplina, sistema y evolución.
+</footer>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', function (e) {
+    var fullNameInput = document.getElementById('fullName');
+    var fullName = fullNameInput.value.trim();
+    var emailInput = document.getElementById('email');
+    var emailVal = emailInput.value.trim();
+    var passwordInput = document.getElementById('password');
+    var password = passwordInput.value;
+    var nameRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var hasNumber = /\d/.test(password);
+    var valid = true;
+    var message = '';
+    var alertEl = document.getElementById('formAlert');
+    var timer;
+
+    fullNameInput.classList.remove('input-error');
+    emailInput.classList.remove('input-error');
+    passwordInput.classList.remove('input-error');
+
+    if (!fullName) {
+        valid = false;
+        message = 'Ingresa tu nombre completo.';
+        fullNameInput.classList.add('input-error');
+    } else if (!nameRegex.test(fullName)) {
+        valid = false;
+        message = 'El nombre completo solo debe contener letras.';
+        fullNameInput.classList.add('input-error');
+    } else if (!emailRegex.test(emailVal)) {
+        valid = false;
+        message = 'Ingresa un correo electrónico válido.';
+        emailInput.classList.add('input-error');
+    } else if (password.length === 0) {
+        valid = false;
+        message = 'La contraseña debe tener al menos 6 caracteres y contener un número.';
+        passwordInput.classList.add('input-error');
+    } else if (password.length < 6 && !hasNumber) {
+        valid = false;
+        message = 'La contraseña debe tener al menos 6 caracteres y contener un número.';
+        passwordInput.classList.add('input-error');
+    } else if (password.length < 6) {
+        valid = false;
+        message = 'La contraseña debe tener al menos 6 caracteres.';
+        passwordInput.classList.add('input-error');
+    } else if (!hasNumber) {
+        valid = false;
+        message = 'La contraseña debe contener al menos un número.';
+        passwordInput.classList.add('input-error');
+    }
+
+    if (!valid) {
+        e.preventDefault();
+        alertEl.textContent = message;
+        alertEl.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            alertEl.classList.remove('show');
+        }, 3500);
+        return;
+    }
+    e.preventDefault();
+    fetch('public/csrf.php').then(function(r){return r.json()}).then(function(cs){
+        var token = cs && cs.token ? cs.token : '';
+        return fetch('public/register.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                csrf_token: token,
+                fullName: fullName,
+                email: emailVal,
+                password: password
+            }).toString()
+        });
+    }).then(function(r){
+        if (!r.ok) throw new Error('error');
+        return r.json();
+    }).then(function(data){
+        if (!data.ok) throw new Error('error');
+        alertEl.textContent = 'Cuenta creada. Ahora puedes iniciar sesión.';
+        alertEl.classList.add('show');
+        setTimeout(function () { alertEl.classList.remove('show'); window.location.href='login.html'; }, 1500);
+    }).catch(function(){
+        alertEl.textContent = 'Error al registrar. Inténtalo más tarde.';
+        alertEl.classList.add('show');
+        setTimeout(function () { alertEl.classList.remove('show'); }, 3500);
+    });
+});
+</script>
+
+<script src="base.js?v=3"></script>
+</body>
+</html>

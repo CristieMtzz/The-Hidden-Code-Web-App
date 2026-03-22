@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirmar información | The Hidden Code</title>
+    <!-- ICONO DE LA PÁGINA: coloca tu archivo aquí -->
+    <!-- Reemplaza ruta/a/favicon.ico si usas .ico -->
+    <link rel="icon" href="icono.png" sizes="any">
+    <!-- Reemplaza ruta/a/icon.svg si usas SVG -->
+    <link rel="icon" type="image/png" href="icono.png">
+    <!-- Reemplaza ruta/a/apple-touch-icon.png para iOS -->
+    <link rel="icon" href="icono.png">
+    <link rel="stylesheet" href="estilos.css?v=11.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<script>window.location.replace('public/pages/user/confirmar.html' + window.location.search);</script>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html">Iniciar sesión</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="block-hero">
+        <div class="container text-center">
+            <h1>CONFIRMAR INFORMACIÓN</h1>
+            <p class="quote"><em>Revisa tu plan y continúa con el pago.</em></p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="confirm-card">
+            <div class="confirm-row">
+                <h2 id="planTitle" class="confirm-title">PLAN</h2>
+                <a id="linkCambiar" class="confirm-change" href="niveles-detalle.html">Cambiar</a>
+            </div>
+            <div id="planResumen" class="confirm-summary"></div>
+            <div class="confirm-actions">
+                <a id="btnPago" href="#" class="btn-primary">AGREGAR FORMA DE PAGO</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    © The Hidden Code — Disciplina, sistema y evolución.
+</footer>
+
+<script>
+(function() {
+    fetch('public/me.php')
+        .then(function(response) {
+            if (response.status === 401) {
+                window.location.href = 'login.html';
+                throw new Error('Unauthorized');
+            }
+            return response.json();
+        })
+        .then(function(data) {
+            if (!data.authenticated) {
+                window.location.href = 'login.html';
+            }
+        })
+        .catch(function(err) {
+            // Quietly fail or handle error
+            console.error('Auth check failed', err);
+        });
+})();
+</script>
+<script>
+(function () {
+    var params = new URLSearchParams(window.location.search);
+    var plan = params.get('plan') || 'avanzado';
+    var sessionId = params.get('session_id') || '';
+    var map = {
+        avanzado:   { 
+            nombre: 'CÓDIGO AVANZADO', 
+            precio: '$499.90 MXN / mes', 
+            html: '<div class=\"confirm-price\">$499.90 MXN / mes</div>' +
+                  '<p>Acceso a plataforma exclusiva con:</p>' +
+                  '<ul>' +
+                  '<li><span class=\"check\">✓</span> Seguimiento de entrenamiento por profesional</li>' +
+                  '<li><span class=\"check\">✓</span> Rutinas personalizadas según capacidades y objetivos</li>' +
+                  '<li><span class=\"check\">✓</span> Bitácora por rutina (registro de sensaciones, dificultades y feedback)</li>' +
+                  '<li><span class=\"check\">✓</span> Registro de peso y visualización de progreso histórico</li>' +
+                  '<li><span class=\"check\">✓</span> Seguimiento visual con fotos comparativas</li>' +
+                  '<li><span class=\"check\">✓</span> Módulo de análisis:</li>' +
+                  '<li><span class=\"check\">✓</span> Constancia</li>' +
+                  '<li><span class=\"check\">✓</span> Progreso por rutinas</li>' +
+                  '<li><span class=\"check\">✓</span> Intensidad de entrenamiento</li>' +
+                  '<li><span class=\"check\">✓</span> Volumen de trabajo</li>' +
+                  '<li><span class=\"check\">✓</span> Gráficas de peso y volumen</li>' +
+                  '<li><span class=\"check\">✓</span> Registro de PRs</li>' +
+                  '<li><span class=\"check\">✓</span> Comparación de progreso físico</li>' +
+                  '<li><span class=\"check\">✓</span> Biblioteca de técnicas de ejercicios integrada en rutinas</li>' +
+                  '<li><span class=\"check\">✓</span> Sistema de niveles y logros desbloqueables</li>' +
+                  '<li><span class=\"check\">✓</span> Sistema de notificaciones (nuevas rutinas asignadas por el coach y cambios importantes)</li>' +
+                  '</ul>'
+        },
+        maestro:    { 
+            nombre: 'CÓDIGO MAESTRO', 
+            precio: '$1490.00 MXN / mes', 
+            html: '<div class=\"confirm-price\">$1490.00 MXN / mes</div>' +
+                  '<p>Incluye todo lo de Código Avanzado, más:</p>' +
+                  '<ul>' +
+                  '<li><span class=\"check\">✓</span> 1 día por semana de revisión técnica en vivo por Zoom</li>' +
+                  '<li><span class=\"check\">✓</span> Revisión semanal personalizada por Zoom</li>' +
+                  '<li><span class=\"check\">✓</span> Agendar citas de entrenamiento presencial con tu coach</li>' +
+                  '<li><span class=\"check\">✓</span> Supervisión directa del progreso</li>' +
+                  '<li><span class=\"check\">✓</span> Contacto directo con el coach vía WhatsApp</li>' +
+                  '<li><span class=\"check\">✓</span> Soporte en horario laboral</li>' +
+                  '<li><span class=\"check\">✓</span> Acompañamiento humano continuo</li>' +
+                  '<li><span class=\"check\">✓</span> Coaching personalizado activo</li>' +
+                  '</ul>'
+        }
+    };
+    var info = map[plan] || map.avanzado;
+    document.getElementById('planTitle').textContent = info.nombre;
+    document.getElementById('planResumen').innerHTML = info.html;
+    document.getElementById('linkCambiar').setAttribute('href', 'niveles-detalle.html#' + plan);
+    var btnPago = document.getElementById('btnPago');
+    btnPago.setAttribute('href', 'pago.html?plan=' + encodeURIComponent(plan));
+    
+    if (sessionId) {
+        fetch('public/plans.php')
+            .then(function(res){ return res.json(); })
+            .then(function(plans){
+                var nombre = (info && info.nombre) || 'CÓDIGO AVANZADO';
+                var selectedPlan = plans.find(function(p){ return p.nombre === nombre; });
+                if (!selectedPlan) throw new Error('Plan no encontrado');
+                return fetch('public/payment.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        plan_id: selectedPlan.id_plan,
+                        provider: 'Stripe',
+                        flow: 'checkout_finalize',
+                        session_id: sessionId
+                    })
+                });
+            })
+            .then(function(res){ return res.json(); })
+            .then(function(data){
+                if (data && data.success) {
+                    setTimeout(function(){ window.location.href = 'inicio.html'; }, 1200);
+                }
+            })
+            .catch(function(err){ console.error('Finalize error', err); });
+    }
+})();
+</script>
+<script>
+(function () {
+    if (!location.search) {
+        if (window.DB) {
+            window.DB.getSelectedPlan().then(function (p) {
+                if (p) { window.location.href = 'confirmar.html?plan=' + encodeURIComponent(p) }
+            }).catch(function(){})
+        }
+    }
+})();
+</script>
+<script src="db.js"></script>
+<script src="base.js?v=3"></script>
+</body>
+</html>

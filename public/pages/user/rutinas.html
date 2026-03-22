@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinas | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.3">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+    <style>
+        :root {
+            --primary: #fdb931;
+            --primary-dark: #d49618;
+            --primary-glow: rgba(253, 185, 49, 0.15);
+            --dark-bg: #000000;
+            --card-bg: #0a0a0a;
+            --text-muted: #888;
+            --card-radius: 24px;
+            --btn-radius: 12px;
+            --transition-fast: all 0.2s ease-out;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: white;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(circle at 50% 0%, #151515 0%, #000000 80%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-size: 18px; /* Zoomed effect base */
+        }
+
+        .page-wrapper {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles */
+        .page-header {
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 30px;
+            position: relative;
+        }
+        
+        .header-content h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 64px;
+            letter-spacing: 1px;
+            color: #fff;
+            margin: 0 0 12px 0;
+            text-transform: uppercase;
+            line-height: 0.95;
+            background: linear-gradient(180deg, #fff 0%, #bbb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header-content p {
+            color: #999;
+            font-size: 20px;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #777;
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition-fast);
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .back-btn:hover, .back-btn:active {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-4px);
+        }
+
+        /* Buttons */
+        .btn-create, .btn-primary-action {
+            background: var(--primary);
+            color: #000;
+            padding: 16px 32px;
+            font-family: 'Anton', sans-serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            border-radius: var(--btn-radius);
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            will-change: transform;
+        }
+        .btn-create:hover, .btn-primary-action:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+        }
+        .btn-create:active, .btn-primary-action:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary-action {
+            background: rgba(255,255,255,0.05);
+            color: #ddd;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px 28px;
+            font-family: 'Anton', sans-serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: var(--btn-radius);
+            transition: var(--transition-fast);
+        }
+        .btn-secondary-action:hover, .btn-secondary-action:active {
+            border-color: #fff;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 14px 28px;
+            font-family: 'Anton', sans-serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: var(--btn-radius);
+            transition: var(--transition-fast);
+        }
+        .btn-cancel:hover, .btn-cancel:active {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        /* Routine Grid */
+        .routine-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .routine-card {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            will-change: transform;
+        }
+        
+        .routine-card:hover, .routine-card:active {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(253, 185, 49, 0.5);
+            background: linear-gradient(180deg, #222 0%, #111 100%);
+        }
+
+        .routine-card.selected {
+            border-color: var(--primary);
+            background: rgba(253, 185, 49, 0.08);
+        }
+
+        .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .routine-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .routine-date {
+            font-size: 13px;
+            color: #bbb;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .routine-status {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: #222;
+            color: #888;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .routine-status.active { color: #000; background: var(--primary); border-color: var(--primary); }
+        .routine-status.completed { color: #10b981; background: rgba(16, 185, 129, 0.15); border-color: #10b981; }
+
+        .routine-name {
+            font-family: 'Anton', sans-serif;
+            font-size: 42px;
+            color: white;
+            letter-spacing: 1px;
+            margin: 0 0 12px 0;
+            line-height: 1;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .routine-card:hover .routine-name { color: var(--primary); }
+        
+        .routine-desc {
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-weight: 400;
+        }
+
+        .card-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exercise-count {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .action-icon {
+            color: #666;
+            transition: all 0.2s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .routine-card:hover .action-icon {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+        }
+        .action-icon svg { width: 20px; height: 20px; }
+
+        /* Detail View */
+        .detail-container {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        
+        .detail-header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 30px;
+        }
+        
+        .detail-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 52px;
+            color: #fff;
+            margin: 0 0 16px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 0.95;
+        }
+        
+        .detail-desc {
+            color: #bbb;
+            font-size: 20px;
+            max-width: 900px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Table */
+        .workout-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 30px;
+        }
+        .workout-table th {
+            text-align: left;
+            padding: 16px 20px;
+            color: #777;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border-bottom: none;
+        }
+        .workout-table td {
+            padding: 20px;
+            color: #eee;
+            font-size: 16px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid transparent;
+            vertical-align: middle;
+            transition: background 0.2s;
+        }
+        .workout-table tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+        .workout-table tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+        
+        .exercise-name-cell {
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Inputs */
+        .input-dark, .table-input {
+            background: #080808;
+            border: 1px solid #333;
+            color: white;
+            padding: 16px 20px;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        .input-dark:focus, .table-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #151515;
+        }
+
+        /* Checkbox */
+        .check-box {
+            width: 32px; height: 32px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s;
+            background: #050505;
+        }
+        .check-box:active { transform: scale(0.9); }
+        .check-box.checked {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .check-box.checked::after {
+            content: '✓';
+            color: black;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-top: 12px;
+            background: rgba(255,255,255,0.1);
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .page-wrapper { padding-top: 100px; padding-bottom: 120px; }
+            
+            .container-fluid { padding: 0 16px; }
+            .routine-list { grid-template-columns: 1fr; gap: 20px; }
+            
+            .header-content h1 { font-size: 42px; margin-bottom: 8px; }
+            .header-content p { font-size: 16px; }
+            
+            .routine-card { padding: 24px; min-height: auto; }
+            .routine-name { font-size: 32px; margin-bottom: 8px; }
+            .routine-desc { font-size: 16px; -webkit-line-clamp: 3; }
+            .card-footer { margin-top: 20px; padding-top: 16px; }
+            
+            .detail-container { padding: 20px; border-radius: 20px; }
+            .detail-title { font-size: 32px; line-height: 1.1; }
+            .detail-desc { font-size: 16px; }
+            
+            .workout-table { margin-top: 20px; display: block; }
+            .workout-table thead { display: none; }
+            .workout-table tbody { display: block; }
+            
+            .workout-table tr { 
+                display: flex; 
+                flex-direction: column; 
+                margin-bottom: 24px; 
+                background: #151515; 
+                border-radius: 16px; 
+                padding: 20px; 
+                border: 1px solid rgba(255,255,255,0.08);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
+            
+            .workout-table td { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center;
+                border: none; 
+                padding: 10px 0; 
+                background: transparent !important; 
+                font-size: 16px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            .workout-table td:last-child { border-bottom: none; padding-bottom: 0; padding-top: 16px; }
+            .workout-table tr td:first-child { border-radius: 0; padding-top: 0; }
+            
+            /* Custom labels for mobile */
+            .workout-table td::before {
+                content: attr(data-label);
+                color: var(--text-muted);
+                font-size: 13px;
+                text-transform: uppercase;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Exercise Name Special Style */
+            .exercise-name-cell {
+                font-size: 20px;
+                color: var(--primary);
+                margin-bottom: 4px;
+                display: block;
+                width: 100%;
+            }
+            /* Hide the label for the exercise name to let it be a header */
+            .workout-table td[data-label="Ejercicio"]::before { display: none; } 
+            .workout-table td[data-label="Ejercicio"] { 
+                display: block; 
+                text-align: left; 
+                padding: 0 0 12px 0;
+                border-bottom: 2px solid rgba(255,255,255,0.1);
+                margin-bottom: 8px;
+            }
+
+            /* Adjust checkbox row */
+            .workout-table td .check-box { position: absolute; top: 20px; right: 20px; }
+            .workout-table td:has(.check-box) { border: none; padding: 0; height: 0; }
+
+            /* Hide Muscle row if desired, or keep it small */
+            .workout-table td[data-label="Músculo"] { display: none; } 
+            
+            /* Button Full Width */
+            .btn-secondary-action { width: 100%; padding: 14px; font-size: 14px; }
+            
+            /* Adjust inputs for log mode */
+            .table-input { padding: 12px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="espacio.html">Tu Espacio</a>
+            <a href="perfil.html">Mi Perfil</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-wrapper">
+    <div class="container-fluid">
+        
+        <!-- LIST VIEW -->
+        <div id="viewList">
+            <a href="espacio.html" class="back-btn" id="mainBackBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                VOLVER AL ESPACIO
+            </a>
+
+            <div class="page-header">
+                <div class="header-content">
+                    <h1>Planes de Entrenamiento</h1>
+                    <p>Gestiona y sigue tu programación semanal.</p>
+                </div>
+                <div style="display:flex; gap:16px;">
+                    <button id="btnToggleSelection" class="btn-secondary-action hidden">Seleccionar</button>
+                    <button id="btnNewRoutine" class="btn-create hidden">+ Crear</button>
+                </div>
+            </div>
+
+            <div id="bulkActions" class="hidden" style="margin-bottom: 30px; background: #1a1a1a; padding: 16px 24px; border-radius: 12px; border: 1px solid #333; display: flex; justify-content: space-between; align-items: center;">
+                <span id="bulkCount" style="color:white; font-weight:600; font-size: 16px;">0 seleccionadas</span>
+                <div style="display:flex; gap:12px;">
+                    <button id="btnSelectAll" class="btn-secondary-action" style="padding: 8px 16px; font-size: 13px;">TODAS</button>
+                    <button id="btnBulkDelete" class="btn-cancel" style="padding: 8px 16px; font-size: 13px;">ELIMINAR</button>
+                </div>
+            </div>
+
+            <div id="loading" style="text-align: center; color: #666; padding: 60px; font-family: 'Anton', sans-serif; letter-spacing: 1px; font-size: 20px;">CARGANDO...</div>
+            
+            <div id="routinesContainer" class="routine-list"></div>
+            
+            <div id="emptyState" class="hidden" style="text-align: center; padding: 100px 0; color: #444;">
+                <div style="background: rgba(255,255,255,0.03); width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.6;"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <h3 style="font-family:'Anton'; font-size:32px; color:white; margin-bottom:12px;">SIN RUTINAS</h3>
+                <p style="color:#777; font-size: 18px;">No tienes planes asignados.</p>
+            </div>
+        </div>
+
+        <!-- DETAIL VIEW -->
+        <div id="viewDetail" class="hidden">
+            <a href="#" id="backToList" class="back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                VOLVER
+            </a>
+            
+            <div class="detail-container">
+                <div class="detail-header">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;">
+                        <div>
+                            <h2 id="detailTitle" class="detail-title"></h2>
+                            <p id="detailDesc" class="detail-desc"></p>
+                        </div>
+                        <div id="routineProgress" class="hidden" style="width: 220px; text-align: right;">
+                            <div style="font-size: 13px; color: var(--primary); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px;">PROGRESO</div>
+                            <div style="font-family: 'Anton'; font-size: 48px; color: white; line-height: 1;" id="progressPercent">0%</div>
+                            <div class="progress-wrapper"><div id="progressBar" class="progress-fill"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div id="sessionStatusBanner" class="hidden" style="margin-top: 30px; padding: 20px; background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); text-align: center; font-weight: 700; letter-spacing: 1px; border-radius: 10px;">
+                        <span style="font-size: 16px;">★ SESIÓN COMPLETADA</span>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="workout-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px"></th>
+                                <th>Músculo</th>
+                                <th>Ejercicio</th>
+                                <th>Series</th>
+                                <th>Reps</th>
+                                <th>Peso</th>
+                                <th>Descanso</th>
+                                <th>RPE</th>
+                                <th>Técnica</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="routineActions" style="margin-top: 50px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px;">
+                    <!-- Initial State -->
+                    <button id="btnStartWorkout" class="btn-primary-action">INICIAR</button>
+                    
+                    <!-- Completed State -->
+                    <button id="btnUserEditRoutine" class="btn-secondary-action hidden">EDITAR</button>
+                    <button id="btnOpenBitacora" class="btn-secondary-action hidden">BITÁCORA</button>
+                    
+                    <!-- Editing/Logging Mode -->
+                    <div id="logControls" class="hidden" style="display: flex; gap: 16px; align-items: center;">
+                        <button id="btnCancelWorkout" class="btn-cancel">CANCELAR</button>
+                        <button id="btnFinishWorkout" class="btn-primary-action">GUARDAR</button>
+                    </div>
+                    
+                    <!-- Admin Edit Controls (reused or separate, keeping hidden for user flow) -->
+                    <div id="userEditControls" class="hidden" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CREATE VIEW -->
+        <div id="viewCreate" class="hidden">
+            <a href="#" id="backToListFromCreate" class="back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                CANCELAR
+            </a>
+            
+            <div class="detail-container">
+                <h2 class="detail-title" style="font-size: 42px;">Configurar Rutina</h2>
+                <input type="hidden" id="editRoutineId">
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                    <div>
+                        <label style="color:var(--text-muted); font-size:13px; text-transform:uppercase; font-weight:700; letter-spacing:1px; display:block; margin-bottom:10px;">Usuario</label>
+                        <input type="text" id="selectedUserName" class="input-dark" placeholder="Selecciona un usuario" readonly>
+                        <input type="hidden" id="selectedUserId">
+                    </div>
+                    <div>
+                        <label style="color:var(--text-muted); font-size:13px; text-transform:uppercase; font-weight:700; letter-spacing:1px; display:block; margin-bottom:10px;">Nombre</label>
+                        <input type="text" id="routineName" class="input-dark" placeholder="Ej: Hipertrofia Pectoral">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 40px;">
+                    <label style="color:var(--text-muted); font-size:13px; text-transform:uppercase; font-weight:700; letter-spacing:1px; display:block; margin-bottom:10px;">Descripción</label>
+                    <textarea id="routineDesc" class="input-dark" rows="2" placeholder="Notas..."></textarea>
+                </div>
+                
+                <h3 style="color: white; font-family:'Anton'; font-size: 32px; margin-bottom: 20px; text-transform:uppercase;">Ejercicios</h3>
+                
+                <div class="table-responsive">
+                    <table class="workout-table" id="createTable">
+                        <thead>
+                            <tr>
+                                <th>Músculo</th>
+                                <th>Ejercicio</th>
+                                <th>Técnica</th>
+                                <th>Series</th>
+                                <th>Reps</th>
+                                <th>Peso</th>
+                                <th>Descanso</th>
+                                <th>RPE</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="createBody"></tbody>
+                    </table>
+                </div>
+                
+                <button id="btnAddRow" class="btn-secondary-action" style="margin-top: 30px; width: 100%;">+ AGREGAR EJERCICIO</button>
+                
+                <div style="margin-top:50px; display:flex; justify-content:flex-end; gap:20px;">
+                    <button id="btnSaveRoutine" class="btn-primary-action" style="width: 240px;">GUARDAR</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <span>•</span>
+        <a href="/privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="/suscripciones.html">Política de Suscripciones</a>
+        <span>•</span>
+        <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+    </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentUser = null;
+    let routines = [];
+    let selectedRoutineIds = new Set();
+    let isUserEditMode = false;
+    let isSelectionMode = false;
+    let userRole = null;
+    let canManage = false;
+    
+    // Elements
+    const btnBulkDelete = document.getElementById('btnBulkDelete');
+    const btnSelectAll = document.getElementById('btnSelectAll');
+    const bulkElInit = document.getElementById('bulkActions');
+    if (bulkElInit) bulkElInit.style.display = 'none';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewUserId = urlParams.get('userId');
+    let CONTEXT_READY = false;
+    let TARGET_USER_ID = null;
+
+    // Helper: Slugify
+    function slugify(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    // --- XSS Protection Helper ---
+    function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        return String(unsafe)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // --- Tech Library Logic ---
+    let techniqueSlugs = new Set();
+    let techLibrary = [];
+    async function loadTechniqueLibrary() {
+        try {
+            const response = await fetch('../../api_ejercicios.php?nocache=' + Date.now(), { credentials: 'include', cache: 'no-store', headers: { 'Accept': 'application/json' } });
+            const payload = await response.json();
+            const techniques = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : []);
+            techLibrary = Array.isArray(techniques) ? techniques : [];
+            techniqueSlugs = new Set(techLibrary.map(ex => String(ex.slug || '').trim()).filter(Boolean));
+            refreshTechniqueSelects();
+        } catch (e) {}
+    }
+    function getTechBySlug(slug) {
+        const s = String(slug || '').trim();
+        if (!s) return null;
+        return techLibrary.find(t => String(t.slug || '').trim() === s) || null;
+    }
+    function normName(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    function findTechnique(key) {
+        const raw = String(key || '').trim();
+        if (!raw) return null;
+        let t = getTechBySlug(raw);
+        if (t) return t;
+        const asSlug = slugify(raw.replace(/-/g, ' '));
+        t = getTechBySlug(asSlug);
+        if (t) return t;
+        const n = normName(raw);
+        t = techLibrary.find(x => normName(x.nombre) === n);
+        if (t) return t;
+        t = techLibrary.find(x => {
+            const nx = normName(x.nombre);
+            return nx.includes(n) || n.includes(nx);
+        });
+        return t || null;
+    }
+    function refreshTechniqueSelects() {
+        const selects = document.querySelectorAll('.tech-select');
+        selects.forEach((s) => {
+            const current = String((s.value || '')).trim();
+            s.innerHTML = buildTechniqueOptions(current);
+            s.value = current;
+        });
+    }
+    function openTechniqueModal(slug) {
+        let tech = findTechnique(slug);
+
+        if (!tech || !tech.youtube_id) {
+            Swal.fire({
+                title: 'Video no disponible',
+                text: 'No se encontró una técnica asociada para este ejercicio.',
+                icon: 'info',
+                background: '#1a1a1a',
+                color: '#fff',
+                customClass: { popup: 'swal2-dark-theme' }
+            });
+            return;
+        }
+
+        console.log('Raw YouTube ID/URL:', tech.youtube_id);
+        let ytId = extractYoutubeId(tech.youtube_id);
+        console.log('Extracted ID:', ytId);
+        
+        if (!ytId) {
+             Swal.fire({
+                title: 'Error de Video',
+                text: 'El enlace del video no es válido: ' + tech.youtube_id,
+                icon: 'error',
+                background: '#1a1a1a',
+                color: '#fff',
+                customClass: { popup: 'swal2-dark-theme' }
+            });
+            return;
+        }
+
+        const isShort = (String(tech.video_tipo || '').toLowerCase() === 'short') || /shorts/i.test(String(tech.youtube_id || ''));
+        const raw = String(tech.youtube_id || '').trim();
+        let externalUrl = '';
+        if (/^https?:\/\//i.test(raw) || /youtu\.?be/i.test(raw)) {
+            externalUrl = raw;
+        } else {
+            externalUrl = isShort
+                ? ('https://www.youtube.com/shorts/' + encodeURIComponent(ytId))
+                : ('https://www.youtube.com/watch?v=' + encodeURIComponent(ytId));
+        }
+        const playerId = 'ytp_' + ytId + '_' + Date.now();
+        const descText = escapeHtml(String(tech.descripcion || '').trim());
+        const puntos = String(tech.puntos_clave || '').trim().split(/\r?\n/).filter(Boolean).map(p => escapeHtml(p));
+        const errores = String(tech.errores_comunes || '').trim().split(/\r?\n/).filter(Boolean).map(e => escapeHtml(e));
+        const styles = `
+        <style>
+            .tech-modal-wrapper {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                font-family: 'Inter', system-ui, -apple-system, sans-serif;
+                text-align: left;
+                color: #e5e7eb;
+            }
+            @media (min-width: 992px) {
+                .tech-modal-wrapper {
+                    flex-direction: row;
+                    align-items: stretch;
+                    gap: 32px;
+                }
+            }
+            /* Left Column: Video Only */
+            .tech-left-col {
+                flex: 1 1 75%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .tech-video-frame {
+                position: relative;
+                width: 100%;
+                padding-top: 56.25%; /* 16:9 Aspect Ratio */
+                background: #000;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+                border: 1px solid #333;
+            }
+            
+            .tech-video-player {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            /* Right Column: Details Panel */
+            .tech-right-col {
+                flex: 1 1 25%;
+                background: linear-gradient(145deg, #111 0%, #0a0a0a 100%);
+                border: 1px solid #27272a;
+                border-radius: 16px;
+                padding: 24px;
+                max-height: 75vh;
+                overflow-y: auto;
+                box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+            }
+            @media (max-width: 991px) {
+                .tech-right-col { 
+                    max-height: none; 
+                    padding: 20px;
+                }
+                .tech-video-frame {
+                    border-radius: 12px;
+                    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+                }
+            }
+            /* Custom Scrollbar */
+            .tech-right-col::-webkit-scrollbar { width: 4px; }
+            .tech-right-col::-webkit-scrollbar-track { background: transparent; }
+            .tech-right-col::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+            .tech-right-col::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+            .tech-section { margin-bottom: 28px; }
+            .tech-section:last-child { margin-bottom: 0; }
+            
+            .tech-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 16px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #27272a;
+            }
+            .tech-header h4 {
+                margin: 0;
+                font-size: 13px;
+                font-weight: 900;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #fbbf24;
+                text-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+            }
+            .tech-header svg {
+                width: 18px;
+                height: 18px;
+                color: #fbbf24;
+                filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.4));
+            }
+            
+            .tech-content-text {
+                font-size: 15px;
+                line-height: 1.7;
+                color: #d4d4d8;
+                margin: 0;
+                font-weight: 400;
+            }
+
+            .tech-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .tech-list li {
+                position: relative;
+                padding-left: 32px;
+                margin-bottom: 14px;
+                font-size: 15px;
+                line-height: 1.6;
+                color: #e4e4e7;
+            }
+            .tech-list li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 5px;
+                width: 18px;
+                height: 18px;
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+            /* Check icon for points */
+            .tech-list.points li::before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            }
+            /* Alert icon for errors */
+            .tech-list.errors li::before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='19' x2='12' y2='19.01'%3E%3C/line%3E%3Cline x1='12' y1='15' x2='12' y2='9'%3E%3C/line%3E%3Cpath d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'%3E%3C/path%3E%3C/svg%3E");
+                top: 2px;
+            }
+        </style>
+        `;
+
+        let rightContent = '';
+        
+        // Description Section
+        if (descText) {
+            rightContent += `
+            <div class="tech-section">
+                <div class="tech-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <h4>Descripción</h4>
+                </div>
+                <p class="tech-content-text">${descText}</p>
+            </div>`;
+        }
+        
+        // Key Points Section
+        if (puntos.length) {
+            let listItems = puntos.map(p => `<li>${p}</li>`).join('');
+            rightContent += `
+            <div class="tech-section">
+                <div class="tech-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <h4>Puntos Clave</h4>
+                </div>
+                <ul class="tech-list points">${listItems}</ul>
+            </div>`;
+        }
+
+        // Common Errors Section
+        if (errores.length) {
+            let listItems = errores.map(p => `<li>${p}</li>`).join('');
+            rightContent += `
+            <div class="tech-section">
+                <div class="tech-header" style="border-color: #7f1d1d;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#ef4444" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    <h4 style="color: #ef4444;">Errores Comunes</h4>
+                </div>
+                <ul class="tech-list errors">${listItems}</ul>
+            </div>`;
+        }
+
+        // If no content, show placeholder
+        if (!rightContent) {
+            rightContent = `
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:#52525b; text-align:center;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                <p style="margin-top:12px; font-size:14px;">Sin notas adicionales</p>
+            </div>`;
+        }
+
+        const html = styles + `
+        <div class="tech-modal-wrapper">
+            <div class="tech-left-col">
+                <div class="tech-video-frame">
+                    <div id="${playerId}" class="tech-video-player"></div>
+                </div>
+            </div>
+            <div class="tech-right-col">
+                ${rightContent}
+            </div>
+        </div>`;
+        
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: tech.nombre || slug,
+                html: html,
+                background: '#1a1a1a',
+                color: '#fff',
+                width: 1100,
+                showConfirmButton: false,
+                showCloseButton: true,
+                customClass: { popup: 'swal2-dark-theme tech-modal-wide' },
+                didOpen: () => {
+                    const openExternal = () => { try { window.open(externalUrl, '_blank'); } catch(_) {} };
+                    let restore = null;
+                    try {
+                        const original = window.postMessage;
+                        window.postMessage = function(message, targetOrigin, transfer) {
+                            try {
+                                if (typeof targetOrigin === 'string' && /https:\/\/www\.youtube\.com/.test(targetOrigin) && window.location && window.location.origin !== 'https://www.youtube.com') {
+                                    return original.call(window, message, '*', transfer);
+                                }
+                                return original.apply(this, arguments);
+                            } catch (e) {
+                                try { return original.call(this, message, '*', transfer); } catch(_) {}
+                            }
+                        };
+                        restore = function(){ window.postMessage = original; };
+                    } catch(_) {}
+                    ensureYouTubeAPI().then(() => {
+                        try {
+                            const p = new YT.Player(playerId, {
+                                videoId: ytId,
+                                playerVars: {
+                                    autoplay: 1,
+                                    rel: 0,
+                                    playsinline: 1,
+                                    modestbranding: 1,
+                                    controls: 1,
+                                    enablejsapi: 1
+                                },
+                                events: {
+                                    onReady: (e) => { try { e.target.playVideo(); } catch(_) {} },
+                                    onError: (e) => {
+                                        const c = e && typeof e.data !== 'undefined' ? e.data : -1;
+                                        if ([2,5,100,101,150,153].indexOf(c) !== -1) {
+                                            openExternal();
+                                        } else {
+                                            openExternal();
+                                        }
+                                    }
+                                }
+                            });
+                            window._lastYtPlayer = p;
+                            setTimeout(() => {
+                                try {
+                                    if (p && typeof p.getPlayerState === 'function') {
+                                        const st = p.getPlayerState();
+                                        if (st !== 1 && st !== 3) {}
+                                    }
+                                } catch(_) {}
+                            }, 2500);
+                        } catch(_) {
+                            openExternal();
+                        }
+                    }).catch(() => openExternal());
+                    if (restore) {
+                        const mo = document.querySelector('.swal2-container');
+                        const observer = new MutationObserver(function(){
+                            const exist = document.querySelector('.swal2-container');
+                            if (!exist) {
+                                try { restore(); } catch(_) {}
+                                observer.disconnect();
+                            }
+                        });
+                        observer.observe(document.body, { childList: true, subtree: true });
+                    }
+                }
+            });
+        }
+    }
+
+    function extractYoutubeId(url) {
+        if (!url) return null;
+        let str = String(url).trim();
+        
+        // 1. Exact 11 char ID
+        if (/^[a-zA-Z0-9_-]{11}$/.test(str)) {
+            return str;
+        }
+
+        // 2. Standard URL / Embed / Short / Live
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/|live\/)([^#\&\?]*).*/;
+        const match = str.match(regExp);
+        if (match && match[2].length == 11) {
+            return match[2];
+        }
+        
+        // 3. Fallback: If it's longer but contains an ID-like pattern at start
+        // This handles cases like "dQw4w9WgXcQ?t=10" (without URL prefix)
+        const simpleMatch = str.match(/^([a-zA-Z0-9_-]{11})/);
+        if (simpleMatch) {
+            return simpleMatch[1];
+        }
+
+        return null;
+    }
+    function buildTechniqueOptions(selectedSlug) {
+        const sel = String(selectedSlug || '').trim();
+        let html = '<option value="">Sin técnica</option>';
+        techLibrary.forEach(t => {
+            const slug = String(t.slug || '').trim();
+            if (!slug) return;
+            const s = sel && sel === slug ? ' selected' : '';
+            html += '<option value="' + slug + '"' + s + '>' + (t.nombre || slug) + '</option>';
+        });
+        return html;
+    }
+    function techIndicatorHtml() {
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--primary); margin-left:8px; vertical-align:text-bottom;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>';
+    }
+
+    function ensureYouTubeAPI() {
+        if (window.YT && window.YT.Player) return Promise.resolve();
+        if (window._ytApiPromise) return window._ytApiPromise;
+        window._ytApiPromise = new Promise((resolve) => {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+            const ready = () => {
+                if (window.YT && window.YT.Player) resolve();
+                else setTimeout(ready, 60);
+            };
+            window.onYouTubeIframeAPIReady = function(){ resolve(); };
+            setTimeout(ready, 60);
+        });
+        return window._ytApiPromise;
+    }
+
+    // --- View Switching ---
+    function showView(name) {
+        document.getElementById('viewList').classList.add('hidden');
+        document.getElementById('viewDetail').classList.add('hidden');
+        document.getElementById('viewCreate').classList.add('hidden');
+        if (name === 'list') document.getElementById('viewList').classList.remove('hidden');
+        if (name === 'detail') document.getElementById('viewDetail').classList.remove('hidden');
+        if (name === 'create') document.getElementById('viewCreate').classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    function updateBulkActions() {
+        const bulkEl = document.getElementById('bulkActions');
+        const bulkCount = document.getElementById('bulkCount');
+        if (!canManage) {
+            if (bulkEl) bulkEl.style.display = 'none';
+            return;
+        }
+        const count = selectedRoutineIds.size;
+        if (count > 0 || isSelectionMode) {
+            bulkEl.classList.remove('hidden');
+            bulkEl.style.display = 'flex';
+            bulkCount.textContent = count + ' seleccionadas';
+        } else {
+            bulkEl.classList.add('hidden');
+            bulkEl.style.display = 'none';
+        }
+    }
+
+    // --- Context & Auth ---
+    async function resolveUserContext() {
+        try {
+            const r = await fetch('../../me.php?t=' + Date.now(), { credentials: 'include', headers: { 'Accept': 'application/json' } });
+            if (r.status === 401) { window.location.href = 'login.html'; return; }
+            const data = await r.json();
+            if (!data || !data.authenticated) { window.location.href = 'login.html'; return; }
+            
+            window.CSRF_TOKEN = data.csrf || '';
+            currentUser = data.user;
+            userRole = currentUser.role;
+            canManage = (userRole === 'admin' || userRole === 'coach');
+            TARGET_USER_ID = canManage && viewUserId ? viewUserId : currentUser.id;
+
+            if (canManage && viewUserId) {
+                const r2 = await fetch('../../me.php?view_user_id=' + viewUserId);
+                const d2 = await r2.json();
+                if (d2 && d2.user) {
+                    currentUser.viewingTarget = d2.user;
+                    const h1 = document.querySelector('.header-content h1');
+                    if (h1) h1.innerHTML += ' <span style="font-size:32px; color:#888; vertical-align:middle; font-weight:300;">/ ' + escapeHtml(d2.user.name) + '</span>';
+                }
+            }
+            CONTEXT_READY = true;
+            setupUI();
+        } catch(e) { console.error(e); }
+    }
+
+    function setupUI() {
+        const btnNew = document.getElementById('btnNewRoutine');
+        const btnToggle = document.getElementById('btnToggleSelection');
+        
+        if (canManage) {
+            if (btnNew) {
+                btnNew.classList.remove('hidden');
+                btnNew.onclick = () => {
+                    showView('create');
+                    document.getElementById('editRoutineId').value = '';
+                    document.getElementById('routineName').value = '';
+                    document.getElementById('routineDesc').value = '';
+                    document.getElementById('createBody').innerHTML = '';
+                    document.getElementById('selectedUserId').value = TARGET_USER_ID;
+                    const nameInput = document.getElementById('selectedUserName');
+                    nameInput.value = currentUser.viewingTarget ? currentUser.viewingTarget.name : 'Usuario Actual';
+                    addInputRow(); // Add one row by default
+                };
+            }
+            if (btnToggle) {
+                btnToggle.classList.remove('hidden');
+                btnToggle.onclick = () => {
+                    isSelectionMode = !isSelectionMode;
+                    btnToggle.textContent = isSelectionMode ? 'CANCELAR' : 'SELECCIONAR';
+                    if (!isSelectionMode) selectedRoutineIds = new Set();
+                    renderList();
+                    updateBulkActions();
+                };
+            }
+        }
+    }
+
+    // --- Data Loading ---
+    async function loadRoutines() {
+        if (!CONTEXT_READY) return;
+        const loadingEl = document.getElementById('loading');
+        if (loadingEl) loadingEl.classList.remove('hidden');
+        
+        try {
+            const r = await fetch('../../api_rutinas.php?user_id=' + TARGET_USER_ID + '&nocache=' + Date.now(), { credentials: 'include' });
+            const payload = await r.json();
+            routines = payload.data || [];
+            
+            routines = routines.map(r => ({
+                ...r,
+                state: r.state || r.estado || 'pending',
+                created_at: r.created_at || r.fecha_creacion || new Date().toISOString()
+            }));
+            
+            // Recalc States
+            routines.forEach(r => {
+                let content = [];
+                try { content = typeof r.contenido === 'string' ? JSON.parse(r.contenido) : r.contenido; } catch(e){}
+                const completed = content.length > 0 && content.every(x => x.completed === true);
+                if (completed) r.state = 'completed';
+            });
+
+            routines.sort((a,b) => {
+                const score = (s) => s === 'active' ? 0 : (s === 'pending' ? 1 : 2);
+                return score(a.state) - score(b.state) || new Date(a.created_at) - new Date(b.created_at);
+            });
+
+            if (loadingEl) loadingEl.classList.add('hidden');
+            renderList();
+        } catch(e) {
+            if (loadingEl) loadingEl.textContent = 'Error al cargar rutinas.';
+        }
+    }
+
+    function renderList() {
+        const container = document.getElementById('routinesContainer');
+        const emptyEl = document.getElementById('emptyState');
+        container.innerHTML = '';
+        
+        if (routines.length === 0) {
+            emptyEl.classList.remove('hidden');
+            return;
+        }
+        emptyEl.classList.add('hidden');
+
+        routines.forEach((r, index) => {
+            const card = document.createElement('div');
+            const st = r.state;
+            
+            card.className = `routine-card ${st} ${selectedRoutineIds.has(String(r.id_rutina)) ? 'selected' : ''}`;
+            
+            // Stagger animation
+            card.style.animation = `fadeInUp 0.3s ease-out ${index * 0.05}s backwards`;
+            
+            let exCount = 0;
+            try { exCount = (typeof r.contenido === 'string' ? JSON.parse(r.contenido) : r.contenido).length; } catch(e){}
+            const dateStr = new Date(r.created_at).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+            
+            let statusLabel = 'Pendiente';
+            let statusClass = 'routine-status';
+            if (st === 'active') { statusLabel = 'En Curso'; statusClass += ' active'; }
+            if (st === 'completed') { statusLabel = 'Completada'; statusClass += ' completed'; }
+
+            card.innerHTML = `
+                <div class="card-body">
+                    <div class="routine-meta">
+                        <span class="routine-date">${dateStr}</span>
+                        <span class="${statusClass}">${statusLabel}</span>
+                    </div>
+                    <h3 class="routine-name">${escapeHtml(r.nombre)}</h3>
+                    <div class="routine-desc">${escapeHtml(r.descripcion || 'Sin descripción.')}</div>
+                </div>
+                <div class="card-footer">
+                    <div class="exercise-count">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM3 13h18M3 17h18"/></svg>
+                        ${exCount} Ejercicios
+                    </div>
+                    <div class="action-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+            `;
+
+            card.onclick = () => {
+                if (isSelectionMode) {
+                    const id = String(r.id_rutina);
+                    if (selectedRoutineIds.has(id)) selectedRoutineIds.delete(id);
+                    else selectedRoutineIds.add(id);
+                    renderList();
+                    updateBulkActions();
+                } else {
+                    openDetail(r);
+                }
+            };
+            container.appendChild(card);
+        });
+    }
+    
+    // Add global animation style
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // --- Detail View ---
+    let currentRoutineData = null;
+    let isLogMode = false;
+
+    function openDetail(routine) {
+        currentRoutineData = routine;
+        isLogMode = false;
+        
+            document.getElementById('detailTitle').textContent = routine.nombre || 'Sin nombre';
+            document.getElementById('detailDesc').textContent = routine.descripcion || '';
+            
+            // Build Table
+            const tbody = document.getElementById('detailBody');
+        const btnStart = document.getElementById('btnStartWorkout');
+        const btnEdit = document.getElementById('btnUserEditRoutine');
+        const btnBitacora = document.getElementById('btnOpenBitacora');
+        const logControls = document.getElementById('logControls');
+        
+        // Reset Visibilities
+        btnStart.classList.add('hidden');
+        btnEdit.classList.add('hidden');
+        btnBitacora.classList.add('hidden');
+        logControls.classList.add('hidden');
+        document.getElementById('userEditControls').classList.add('hidden'); // Legacy/Admin container
+
+        if (routine.state === 'completed') {
+             // Completed State: Show Edit & Bitacora
+             if (currentUser.role === 'user' || canManage) {
+                 btnEdit.classList.remove('hidden');
+                 btnBitacora.classList.remove('hidden');
+             }
+             document.getElementById('sessionStatusBanner').classList.remove('hidden');
+        } else {
+            // Pending/Active State: Show Start
+            if (currentUser.role === 'user' || canManage) {
+                btnStart.classList.remove('hidden');
+            }
+            document.getElementById('sessionStatusBanner').classList.add('hidden');
+        }
+
+        // Admin/Coach Extra Buttons (Append to title if not exists)
+        if (canManage) {
+            // Ensure Start/Edit buttons are handled correctly for admin viewing user
+            // If admin is viewing a user, they might want to edit the routine structure, not the log.
+            // But let's keep the user flow consistent for now.
+            
+            let editBtn = document.getElementById('adminEditBtn');
+            if(!editBtn) {
+                editBtn = document.createElement('button');
+                editBtn.id = 'adminEditBtn';
+                editBtn.className = 'btn-secondary-action';
+                editBtn.textContent = 'CONFIGURAR'; // Changed to avoid confusion with user edit
+                editBtn.style.marginLeft = '16px';
+                document.getElementById('detailTitle').appendChild(editBtn);
+            }
+            editBtn.onclick = (e) => { e.stopPropagation(); editRoutine(routine); };
+            
+            let delBtn = document.getElementById('adminDelBtn');
+            if(!delBtn) {
+                delBtn = document.createElement('button');
+                delBtn.id = 'adminDelBtn';
+                delBtn.className = 'btn-cancel';
+                delBtn.textContent = 'ELIMINAR';
+                delBtn.style.marginLeft = '16px';
+                document.getElementById('detailTitle').appendChild(delBtn);
+            }
+            delBtn.onclick = (e) => { e.stopPropagation(); deleteRoutine(routine); };
+        }
+
+        renderDetailTable('view');
+        showView('detail');
+    }
+
+    function renderDetailTable(mode) {
+        let content = [];
+        try { content = typeof currentRoutineData.contenido === 'string' ? JSON.parse(currentRoutineData.contenido) : currentRoutineData.contenido; } catch(e){}
+        
+        const tbody = document.getElementById('detailBody');
+        const thead = document.querySelector('#viewDetail thead tr');
+        tbody.innerHTML = '';
+
+        const completedCount = content.filter(c => c.completed).length;
+        const total = content.length;
+        const pct = total > 0 ? Math.round((completedCount/total)*100) : 0;
+        document.getElementById('progressPercent').textContent = pct + '%';
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('routineProgress').classList.remove('hidden');
+
+        if (mode === 'log') {
+            thead.innerHTML = '<th>Ejercicio</th><th>Series</th><th>Reps</th><th>Peso Plan</th><th>Descanso</th><th>Peso Real</th><th>RPE Real</th>';
+        } else {
+            thead.innerHTML = '<th></th><th>Músculo</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Peso</th><th>Descanso</th><th>RPE</th><th>Técnica</th>';
+        }
+
+        content.forEach((ex, i) => {
+            const tr = document.createElement('tr');
+            const techSlug = (ex && ex.tech_slug && String(ex.tech_slug).trim()) ? String(ex.tech_slug).trim() : slugify(ex.ejercicio);
+            const indicator = techniqueSlugs.has(techSlug) ? techIndicatorHtml() : '';
+
+            if (mode === 'log') {
+                tr.innerHTML = `
+                    <td data-label="Ejercicio" class="exercise-name-cell">${escapeHtml(ex.ejercicio)} ${indicator}</td>
+                    <td data-label="Series">${escapeHtml(ex.series)}</td>
+                    <td data-label="Reps">${escapeHtml(ex.repeticiones || ex.reps)}</td>
+                    <td data-label="Peso Plan">${escapeHtml(ex.peso || ex.peso_plan)}</td>
+                    <td data-label="Descanso">${escapeHtml(ex.descanso)}</td>
+                    <td data-label="Peso Real"><input type="number" class="table-input log-weight" value="${escapeHtml(ex.peso_real||'')}" placeholder="${parseFloat(ex.peso)||0}"></td>
+                    <td data-label="RPE Real"><input type="number" class="table-input log-rpe" value="${escapeHtml(ex.rpe_real||'')}" placeholder="1-10"></td>
+                    <td data-label=""><button class="btn-secondary-action" style="padding:10px 20px; font-size:13px; font-weight:700; letter-spacing:1px; width:100%; min-width:120px;" onclick="event.preventDefault(); openTechniqueModal('${techSlug}')">VER VIDEO</button></td>
+                `;
+            } else {
+                tr.innerHTML = `
+                    <td data-label=""><div class="check-box ${ex.completed ? 'checked' : ''}"></div></td>
+                    <td data-label="Músculo">${escapeHtml(ex.musculo)}</td>
+                    <td data-label="Ejercicio" class="exercise-name-cell">${escapeHtml(ex.ejercicio)} ${indicator}</td>
+                    <td data-label="Series">${escapeHtml(ex.series)}</td>
+                    <td data-label="Reps">${escapeHtml(ex.repeticiones || ex.reps)}</td>
+                    <td data-label="Peso">${escapeHtml(ex.peso || ex.peso_plan)}</td>
+                    <td data-label="Descanso">${escapeHtml(ex.descanso)}</td>
+                    <td data-label="RPE">${escapeHtml(ex.rpe)}</td>
+                    <td data-label=""><button class="btn-secondary-action" style="padding:10px 20px; font-size:13px; font-weight:700; letter-spacing:1px; width:100%; min-width:120px;" onclick="event.preventDefault(); openTechniqueModal('${techSlug}')">VER VIDEO</button></td>
+                `;
+            }
+            tbody.appendChild(tr);
+        });
+    }
+
+    // --- Create / Edit Logic ---
+    function editRoutine(routine) {
+        showView('create');
+        document.getElementById('editRoutineId').value = routine.id_rutina;
+        document.getElementById('routineName').value = routine.nombre;
+        document.getElementById('routineDesc').value = routine.descripcion || '';
+        document.getElementById('selectedUserId').value = routine.id_usuario;
+        
+        let content = [];
+        try { content = typeof routine.contenido === 'string' ? JSON.parse(routine.contenido) : routine.contenido; } catch(e){}
+        const tbody = document.getElementById('createBody');
+        tbody.innerHTML = '';
+        content.forEach(row => addInputRow(row));
+    }
+
+    function addInputRow(data = null) {
+        const tbody = document.getElementById('createBody');
+        const tr = document.createElement('tr');
+        const techOptions = buildTechniqueOptions(data ? data.tech_slug : '');
+        tr.innerHTML = `
+            <td><input type="text" class="table-input" value="${escapeHtml(data ? data.musculo||'' : '')}" placeholder="Músculo"></td>
+            <td><input type="text" class="table-input" value="${escapeHtml(data ? data.ejercicio||'' : '')}" placeholder="Ejercicio"></td>
+            <td><select class="table-input tech-select">${techOptions}</select></td>
+            <td><input type="number" class="table-input" value="${escapeHtml(data ? data.series||'' : '')}" placeholder="3"></td>
+            <td><input type="text" class="table-input" value="${escapeHtml(data ? data.repeticiones||'' : '')}" placeholder="10"></td>
+            <td><input type="number" class="table-input" value="${escapeHtml(data ? (data.peso||data.peso_plan||'') : '')}" placeholder="kg"></td>
+            <td><input type="text" class="table-input" value="${escapeHtml(data ? data.descanso||'' : '')}" placeholder="90s"></td>
+            <td><input type="text" class="table-input" value="${escapeHtml(data ? data.rpe||'' : '')}" placeholder="8"></td>
+            <td style="text-align:center; cursor:pointer; color:#ef4444;" onclick="this.parentElement.remove()">✕</td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    document.getElementById('btnAddRow').onclick = () => addInputRow();
+
+    document.getElementById('btnSaveRoutine').onclick = function() {
+        const editId = document.getElementById('editRoutineId').value;
+        const userId = document.getElementById('selectedUserId').value;
+        const nombre = document.getElementById('routineName').value;
+        const desc = document.getElementById('routineDesc').value;
+        
+        if (!userId || !nombre) { Swal.fire('Error', 'Faltan datos obligatorios', 'error'); return; }
+
+        const rows = document.querySelectorAll('#createBody tr');
+        const contenido = [];
+        rows.forEach(row => {
+            const inputs = row.querySelectorAll('input');
+            const techSel = row.querySelector('.tech-select');
+            if (inputs[1].value.trim()) {
+                contenido.push({
+                    musculo: inputs[0].value.trim(),
+                    ejercicio: inputs[1].value.trim(),
+                    tech_slug: techSel ? techSel.value : '',
+                    series: inputs[2].value,
+                    repeticiones: inputs[3].value,
+                    peso: inputs[4].value,
+                    descanso: inputs[5].value,
+                    rpe: inputs[6].value
+                });
+            }
+        });
+
+        if (contenido.length === 0) { Swal.fire('Error', 'Agrega al menos un ejercicio', 'error'); return; }
+
+        const payload = {
+            user_id: userId,
+            nombre: nombre,
+            descripcion: desc,
+            contenido: contenido,
+            csrf: window.CSRF_TOKEN
+        };
+        if (editId) payload.id_rutina = editId;
+
+        fetch('../../api_rutinas.php?user_id=' + TARGET_USER_ID, {
+            method: editId ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
+            credentials: 'include',
+            body: JSON.stringify(payload)
+        }).then(r => r.json()).then(res => {
+            if (res.success) {
+                Swal.fire({ icon: 'success', title: 'Rutina Guardada', background: '#111', color: '#fff', customClass: { popup: 'swal2-dark-theme' } });
+                loadRoutines();
+                showView('list');
+            } else {
+                Swal.fire('Error', res.error || 'Error al guardar', 'error');
+            }
+        });
+    };
+
+    function deleteRoutine(routine) {
+        if (!confirm('¿Eliminar esta rutina?')) return;
+        fetch('../../api_rutinas.php?action=delete&user_id=' + TARGET_USER_ID, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
+            credentials: 'include',
+            body: JSON.stringify({ id: routine.id_rutina, csrf: window.CSRF_TOKEN })
+        }).then(r => r.json()).then(res => {
+            if (res.success) {
+                loadRoutines();
+                showView('list');
+                Swal.fire({ icon: 'success', title: 'Eliminada', background: '#111', color: '#fff', customClass: { popup: 'swal2-dark-theme' } });
+            }
+        });
+    }
+
+    // --- Bulk Actions ---
+    if (document.getElementById('btnBulkDelete')) {
+        document.getElementById('btnBulkDelete').onclick = () => {
+            if (selectedRoutineIds.size === 0) return;
+            Swal.fire({
+                title: '¿Eliminar ' + selectedRoutineIds.size + ' rutinas?',
+                text: "No podrás revertir esto.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                background: '#1a1a1a',
+                color: '#fff'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const promises = Array.from(selectedRoutineIds).map(id => 
+                        fetch('../../api_rutinas.php?action=delete&user_id=' + TARGET_USER_ID, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
+                            body: JSON.stringify({ id: id, csrf: window.CSRF_TOKEN })
+                        }).then(r => r.json())
+                    );
+                    
+                    Promise.all(promises).then(results => {
+                        const errors = results.filter(r => !r.success);
+                        if (errors.length > 0) Swal.fire('Error', 'Algunas rutinas no se pudieron eliminar', 'error');
+                        else Swal.fire({ icon: 'success', title: 'Eliminadas', background: '#111', color: '#fff', customClass: { popup: 'swal2-dark-theme' } });
+                        selectedRoutineIds.clear();
+                        loadRoutines();
+                        updateBulkActions();
+                    });
+                }
+            });
+        };
+    }
+
+    if (document.getElementById('btnSelectAll')) {
+        document.getElementById('btnSelectAll').onclick = () => {
+            if (selectedRoutineIds.size === routines.length) {
+                selectedRoutineIds.clear();
+            } else {
+                routines.forEach(r => selectedRoutineIds.add(String(r.id_rutina)));
+            }
+            renderList();
+            updateBulkActions();
+        };
+    }
+
+    // --- Workout Execution ---
+    document.getElementById('btnStartWorkout').onclick = () => {
+        isLogMode = true;
+        document.getElementById('logControls').classList.remove('hidden');
+        document.getElementById('btnStartWorkout').classList.add('hidden');
+        renderDetailTable('log');
+    };
+    
+    document.getElementById('btnCancelWorkout').onclick = () => {
+        isLogMode = false;
+        openDetail(currentRoutineData); // Restore correct button state
+    };
+
+    // User Edit Mode
+    if (document.getElementById('btnUserEditRoutine')) {
+        document.getElementById('btnUserEditRoutine').onclick = () => {
+             isLogMode = true; // Use log mode for editing
+             document.getElementById('logControls').classList.remove('hidden');
+             document.getElementById('btnUserEditRoutine').classList.add('hidden');
+             document.getElementById('btnOpenBitacora').classList.add('hidden');
+             renderDetailTable('log');
+        };
+    }
+    
+    // Bitacora Redirect
+    if (document.getElementById('btnOpenBitacora')) {
+        document.getElementById('btnOpenBitacora').onclick = () => {
+            if (currentRoutineData) {
+                // Assuming bitacora.html accepts routine_id or similar
+                window.location.href = 'bitacora.html?routine_id=' + currentRoutineData.id_rutina + '&user_id=' + TARGET_USER_ID;
+            }
+        };
+    }
+
+    // Legacy/Unused handlers removal (optional but good for cleanup)
+    if (document.getElementById('btnCancelUserEdit')) document.getElementById('btnCancelUserEdit').onclick = null;
+    if (document.getElementById('btnSaveUserEdit')) document.getElementById('btnSaveUserEdit').onclick = null;
+
+    document.getElementById('btnFinishWorkout').onclick = () => {
+        const weights = document.querySelectorAll('.log-weight');
+        const rpes = document.querySelectorAll('.log-rpe');
+        const metrics = Array.from(weights).map((inp, i) => ({
+            index: i,
+            peso_real: parseFloat(inp.value) || 0,
+            rpe_real: parseFloat(rpes[i].value) || 0
+        }));
+        
+        // Determine origin type based on current state
+        const type = (currentRoutineData && currentRoutineData.state === 'completed') ? 'edit' : 'completion';
+        
+        saveMetrics(metrics, type);
+    };
+
+    function saveMetrics(metrics, type) {
+        fetch('../../api_rutinas.php?action=update_metrics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
+            credentials: 'include',
+            body: JSON.stringify({
+                id_rutina: currentRoutineData.id_rutina,
+                metrics: metrics,
+                origin: type,
+                csrf: window.CSRF_TOKEN
+            })
+        }).then(r => r.json()).then(async res => {
+             if (res.success) {
+                 Swal.fire({ icon: 'success', title: 'Guardado', background: '#111', color: '#fff', customClass: { popup: 'swal2-dark-theme' }, timer: 1500, showConfirmButton: false });
+                 
+                 // Reload data to reflect completion status
+                 await loadRoutines();
+                 
+                 // Find the updated routine to refresh detail view
+                 const updated = routines.find(r => String(r.id_rutina) === String(currentRoutineData.id_rutina));
+                 if (updated) {
+                     openDetail(updated);
+                 } else {
+                     showView('list'); // Fallback
+                 }
+             } else {
+                 Swal.fire('Error', res.error || 'Error al guardar', 'error');
+             }
+        });
+    }
+
+    // --- Handlers ---
+    document.getElementById('mainBackBtn').onclick = (e) => { e.preventDefault(); window.location.href = 'espacio.html'; };
+    document.getElementById('backToList').onclick = (e) => { e.preventDefault(); showView('list'); };
+    document.getElementById('backToListFromCreate').onclick = (e) => { e.preventDefault(); showView('list'); };
+
+    // Init
+    (async function(){
+        await resolveUserContext();
+        await loadTechniqueLibrary();
+        loadRoutines();
+    })();
+
+    window.openTechniqueModal = openTechniqueModal;
+});
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+</body>
+</html>

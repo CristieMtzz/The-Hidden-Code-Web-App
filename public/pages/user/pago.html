@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Método de pago | The Hidden Code</title>
+    <link rel="icon" href="../../assets/img/icono.png" sizes="any">
+    <link rel="icon" type="image/png" href="../../assets/img/icono.png">
+    <link rel="icon" href="../../assets/img/icono.png">
+    <link rel="stylesheet" href="../../assets/css/estilos.css?v=11.1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3"></script>
+    <style>
+        .creator-signature {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar container">
+        <a href="inicio.html" class="logo"><img class="logo-icon" src="../../assets/img/icono.png" alt="" aria-hidden="true">THE HIDDEN CODE</a>
+        <div class="nav-links">
+            <a href="inicio.html">Inicio</a>
+            <a href="planes.html">Planes</a>
+            <a href="login.html" id="navLogin">Iniciar sesión</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-content">
+    <section class="block-hero">
+        <div class="container text-center">
+            <h1>AGREGAR MÉTODO DE PAGO</h1>
+            <p class="quote"><em>Completa tu suscripción con un método seguro.</em></p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="payment-card">
+            <div class="payment-header">
+                <h2 id="pagoPlan" class="payment-title">CÓDIGO</h2>
+                <span id="pagoPrecio" class="nivel-precio"></span>
+            </div>
+            <div id="pagoAlert" class="alert-banner" role="alert"></div>
+            <div class="payment-total">
+                Total a pagar: <span id="totalAmountDisplay">--</span>
+            </div>
+            <div class="payment-form" id="formEmbedded">
+                <div id="checkout-embedded" style="min-height:420px;"></div>
+                <p class="payment-help" style="text-align:center; margin-top:10px;">Checkout seguro integrado por Stripe.</p>
+            </div>
+
+            <div class="payment-form" id="formPaypal" style="display:none">
+                <div class="payment-actions">
+                    <a id="btnPaypal" href="#" class="btn-primary">CONTINUAR CON PAYPAL</a>
+                </div>
+            </div>
+            <div class="payment-form" id="formCrypto" style="display:none">
+                <div class="payment-actions">
+                    <a id="btnCrypto" href="#" class="btn-primary">PAGAR CON CRIPTO</a>
+                </div>
+                <p class="payment-help" style="text-align:center; margin-top:10px;">Se abrirá una pasarela de pago segura.</p>
+            </div>
+        </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 THE HIDDEN CODE • TODOS LOS DERECHOS RESERVADOS</p>
+    <div class="creator-signature">
+        Johan Francisco Ricaño Castro
+    </div>
+    <p class="legal-links">
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <span>•</span>
+        <a href="/privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="/suscripciones.html">Política de Suscripciones</a>
+        <span>•</span>
+        <a href="/contenido-usuario.html">Política de Contenido del Usuario</a>
+    </p>
+</footer>
+
+<script>
+(function () {
+    // Configuración inicial
+    var STRIPE_PK = 'pk_test_TYooMQauvdEDq54NiTphI7jx'; // sustituible por pk en .env si exponemos endpoint
+    var stripe = Stripe(STRIPE_PK);
+    var clientSecret = null;
+    var alertEl = document.getElementById('pagoAlert');
+    var formEmbedded = document.getElementById('formEmbedded');
+
+    function showAlert(message) {
+        alertEl.textContent = message;
+        alertEl.classList.add('show');
+        setTimeout(function () { alertEl.classList.remove('show'); }, 3000);
+    }
+
+    // Plan desde URL; solo Avanzado/Maestro
+    var params = new URLSearchParams(window.location.search);
+    var planSlug = params.get('plan') || 'avanzado';
+    if (planSlug === 'iniciacion') planSlug = 'avanzado';
+    var map = {
+        avanzado:   { nombre: 'CÓDIGO AVANZADO',   precio: '$499.90 MXN / mes', total: '$499.90 MXN' },
+        maestro:    { nombre: 'CÓDIGO MAESTRO',    precio: '$1490.00 MXN / mes', total: '$1490.00 MXN' }
+    };
+    var info = map[planSlug] || map.avanzado;
+    document.getElementById('pagoPlan').textContent = info.nombre;
+    document.getElementById('pagoPrecio').textContent = info.precio;
+    document.getElementById('totalAmountDisplay').textContent = info.total;
+
+    document.getElementById('formPaypal').style.display = 'none';
+    var cryptoEl = document.getElementById('formCrypto'); if (cryptoEl) cryptoEl.style.display = 'none';
+
+    // Cargar planes y preparar Intento de pago para Payment Element
+    var targetNameMap = { avanzado: 'CÓDIGO AVANZADO', maestro: 'CÓDIGO MAESTRO' };
+    var targetName = targetNameMap[planSlug];
+    var selectedPlan = null;
+
+    function preparePayment() {
+        fetch('../../plans.php')
+            .then(function(res){ return res.json(); })
+            .then(function(plans){
+                selectedPlan = plans.find(function(p){ return p.nombre === targetName; });
+                if (!selectedPlan) throw new Error('Plan no encontrado en base de datos.');
+                return fetch('../../payment.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.csrf_token || window.CSRF_TOKEN || '') },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        plan_id: selectedPlan.id_plan,
+                        provider: 'Stripe',
+                        flow: 'checkout_init',
+                        plan_slug: planSlug,
+                        csrf: (window.csrf_token || window.CSRF_TOKEN || '')
+                    })
+                });
+            })
+            .then(function(res){ return res.json(); })
+            .then(function(data){
+                if (!data.success) throw new Error(data.error || 'Error iniciando pago');
+                clientSecret = data.data.client_secret;
+                return stripe.initEmbeddedCheckout({ clientSecret: clientSecret });
+            })
+            .then(function(checkout){
+                checkout.mount('#checkout-embedded');
+            })
+            .catch(function(err){
+                showAlert('Error preparando pago: ' + err.message);
+            });
+    }
+    // Prefetch de auth y CSRF antes de iniciar pago
+    fetch('../../me.php', { credentials: 'include', cache: 'no-store' })
+        .then(function(response) {
+            if (response.status === 401) {
+                window.location.href = 'login.html';
+                throw new Error('Unauthorized');
+            }
+            return response.json();
+        })
+        .then(function(data) {
+            if (data && data.csrf) { window.csrf_token = data.csrf; window.CSRF_TOKEN = data.csrf; }
+            if (!data || !data.authenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            preparePayment();
+        })
+        .catch(function(err){
+            showAlert('Error de autenticación: ' + (err && err.message ? err.message : ''));
+        });
+
+    document.getElementById('btnPaypal').addEventListener('click', function (e) {
+        e.preventDefault();
+        showAlert('Redirigiendo a PayPal...');
+    });
+    var btnCrypto = document.getElementById('btnCrypto');
+    if (btnCrypto) {
+        btnCrypto.addEventListener('click', function (e) {
+            e.preventDefault();
+            showAlert('Redirigiendo a pasarela Cripto...');
+        });
+    }
+})();
+</script>
+<script src="../../assets/js/base.js?v=3"></script>
+</body>
+</html>
